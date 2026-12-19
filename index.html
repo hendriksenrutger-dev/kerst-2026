@@ -321,17 +321,55 @@
   #groot.open { opacity: 1; visibility: visible; }
   #groot img { max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 6px; }
 
+  /* ---------- Kerst: sneeuw, kerstballen, hulst, muziekknop ---------- */
+  #sneeuw { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 20; transition: opacity 2s ease; }
+  .kerstbal { position: absolute; top: 0; transform-origin: 50% 0; animation: zwaai 4.5s ease-in-out infinite; pointer-events: none; }
+  .kerstbal svg { display: block; }
+  @keyframes zwaai { 0%, 100% { transform: rotate(-5deg); } 50% { transform: rotate(5deg); } }
+  .hulst { display: block; margin: 0 auto 1rem; }
+  .muziek-knop {
+    position: fixed; right: 1rem; bottom: max(1rem, env(safe-area-inset-bottom)); z-index: 25;
+    width: 2.75rem; height: 2.75rem; border-radius: 50%;
+    background: var(--blauw); color: var(--creme); font-size: 1.2rem;
+    box-shadow: 0 4px 14px rgba(28, 43, 74, 0.3);
+    display: grid; place-items: center;
+    transition: opacity 0.3s, transform 0.2s;
+  }
+  .muziek-knop[hidden] { display: none; }
+  .muziek-knop.uit { opacity: 0.45; }
+  .muziek-knop.speelt { animation: ademen 1.4s ease-in-out infinite; }
+
   @media (prefers-reduced-motion: reduce) {
+    .kerstbal, .muziek-knop.speelt { animation: none !important; }
     .knop, .schud, #welkom.aan .welkom-tekst { animation: none !important; }
   }
 </style>
 </head>
 <body>
 
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <radialGradient id="balGoud" cx="35%" cy="35%" r="70%"><stop offset="0" stop-color="#f7e6bd"/><stop offset="0.5" stop-color="#c9a464"/><stop offset="1" stop-color="#7d6136"/></radialGradient>
+    <radialGradient id="balBlauw" cx="35%" cy="35%" r="70%"><stop offset="0" stop-color="#8fb0d4"/><stop offset="0.5" stop-color="#34507a"/><stop offset="1" stop-color="#16223b"/></radialGradient>
+    <radialGradient id="balRood" cx="35%" cy="35%" r="70%"><stop offset="0" stop-color="#e48a8f"/><stop offset="0.5" stop-color="#a3333d"/><stop offset="1" stop-color="#5e1a21"/></radialGradient>
+    <g id="hulsttak">
+      <path d="M32 17 C25 7 13 6 4 11 C9 12.5 11 17 9 21.5 C17 17.5 25 21 32 17Z" fill="#2f5d4a"/>
+      <path d="M32 17 C39 7 51 6 60 11 C55 12.5 53 17 55 21.5 C47 17.5 39 21 32 17Z" fill="#3b6e57"/>
+      <circle cx="28.5" cy="16" r="3.3" fill="#a3333d"/><circle cx="35.5" cy="16" r="3.3" fill="#b8434c"/><circle cx="32" cy="10.5" r="3.3" fill="#a3333d"/>
+      <circle cx="27.5" cy="15" r="0.9" fill="#fff" opacity="0.6"/><circle cx="34.5" cy="15" r="0.9" fill="#fff" opacity="0.6"/><circle cx="31" cy="9.5" r="0.9" fill="#fff" opacity="0.6"/>
+    </g>
+  </defs>
+</svg>
+<canvas id="sneeuw" aria-hidden="true"></canvas>
+<button type="button" class="muziek-knop" id="muziek" hidden aria-label="Muziek uitzetten">♪</button>
+
 <!-- 1. Teaser -->
 <section id="teaser" class="scherm" aria-labelledby="teaser-titel">
+  <div class="kerstbal" style="left:9%;animation-delay:-1.2s" aria-hidden="true"><svg width="34" height="122" viewBox="0 0 34 122"><line x1="17" y1="0" x2="17" y2="86" stroke="#b08d57"/><rect x="12" y="84" width="10" height="7" rx="1.5" fill="#b08d57"/><circle cx="17" cy="105" r="15" fill="url(#balGoud)"/><ellipse cx="11.5" cy="99" rx="4" ry="2.4" fill="#fff" opacity="0.55" transform="rotate(-30 11.5 99)"/></svg></div>
+  <div class="kerstbal" style="left:24%;animation-delay:-3s;animation-duration:5.2s" aria-hidden="true"><svg width="28" height="78" viewBox="0 0 28 78"><line x1="14" y1="0" x2="14" y2="48" stroke="#b08d57"/><rect x="10" y="46" width="8" height="6" rx="1.2" fill="#b08d57"/><circle cx="14" cy="64" r="12" fill="url(#balRood)"/><ellipse cx="9.5" cy="59" rx="3.2" ry="2" fill="#fff" opacity="0.55" transform="rotate(-30 9.5 59)"/></svg></div>
+  <div class="kerstbal" style="right:11%;animation-delay:-2.1s;animation-duration:4.8s" aria-hidden="true"><svg width="38" height="150" viewBox="0 0 38 150"><line x1="19" y1="0" x2="19" y2="110" stroke="#b08d57"/><rect x="13.5" y="108" width="11" height="8" rx="1.6" fill="#b08d57"/><circle cx="19" cy="132" r="17" fill="url(#balBlauw)"/><ellipse cx="12.5" cy="125" rx="4.5" ry="2.7" fill="#fff" opacity="0.5" transform="rotate(-30 12.5 125)"/></svg></div>
   <div class="lijst">
-    <p class="ornament" aria-hidden="true">✦ ✦ ✦</p>
+    <svg class="hulst" width="64" height="28" viewBox="0 0 64 28" aria-hidden="true"><use href="#hulsttak"/></svg>
     <h1 id="teaser-titel">Voor Sandra</h1>
     <p class="raadsel">Drie dagen, een baai in de vorm van een schelp en hapjes op een stokje. Weet jij waar we heen gaan?</p>
     <button type="button" class="knop" id="open">Tik om te openen</button>
@@ -452,7 +490,8 @@
       <figure class="foto" data-src="fotos/pintxos-3.jpg" data-leeg="Pintxos" data-icoon="🍷"><figcaption>Proeven en kiezen</figcaption></figure>
     </div>
 
-    <p class="afsluiting">Fijne kerst! ♥</p>
+    <svg class="hulst" width="64" height="28" viewBox="0 0 64 28" aria-hidden="true" style="margin-top:2.5rem;margin-bottom:0"><use href="#hulsttak"/></svg>
+    <p class="afsluiting" style="margin-top:0.5rem">Fijne kerst! ♥</p>
   </div>
 </main>
 
@@ -540,6 +579,50 @@
   });
   function ontbreekt(src) { var i = voorraad[src]; return i && i.complete && i.naturalWidth === 0; }
 
+  /* ===== Sneeuw ===== */
+  var sneeuw = $('sneeuw'), sg = sneeuw.getContext('2d'), vlokken = [], sneeuwLoopt = true, sw, sh, sdpr;
+  var vlok = document.createElement('canvas'); vlok.width = vlok.height = 32;
+  (function () {
+    var g = vlok.getContext('2d'), r = g.createRadialGradient(16, 16, 0, 16, 16, 16);
+    r.addColorStop(0, 'rgba(255,255,255,1)'); r.addColorStop(0.5, 'rgba(255,255,255,0.95)');
+    r.addColorStop(0.68, 'rgba(160,175,200,0.55)'); r.addColorStop(1, 'rgba(160,175,200,0)');
+    g.fillStyle = r; g.fillRect(0, 0, 32, 32);
+  })();
+  function sneeuwMaat() {
+    sdpr = Math.min(window.devicePixelRatio || 1, 2);
+    sw = sneeuw.width = innerWidth * sdpr; sh = sneeuw.height = innerHeight * sdpr;
+    var n = Math.min(140, Math.round(innerWidth * innerHeight / 6500));
+    while (vlokken.length < n) vlokken.push(nieuweVlok(true));
+    vlokken.length = n;
+  }
+  function nieuweVlok(overal) {
+    var r = (1.5 + Math.random() * 3.5);
+    return { x: Math.random() * innerWidth, y: overal ? Math.random() * innerHeight : -10, r: r,
+             v: 0.35 + r * 0.18 + Math.random() * 0.3, fase: Math.random() * 6.3, f: 0.6 + Math.random() };
+  }
+  function sneeuwFrame(nu) {
+    if (!sneeuwLoopt) { sg.clearRect(0, 0, sw, sh); return; }
+    var t = nu / 1000;
+    sg.clearRect(0, 0, sw, sh);
+    vlokken.forEach(function (v, i) {
+      v.y += v.v; v.x += Math.sin(t * v.f + v.fase) * 0.45;
+      if (v.y > innerHeight + 10) vlokken[i] = v = nieuweVlok(false);
+      var d = v.r * 2 * sdpr;
+      sg.drawImage(vlok, v.x * sdpr - d / 2, v.y * sdpr - d / 2, d, d);
+    });
+    requestAnimationFrame(sneeuwFrame);
+  }
+  function stopSneeuw() {
+    sneeuw.style.opacity = '0';
+    setTimeout(function () { sneeuwLoopt = false; }, 2100);
+  }
+  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    sneeuw.style.display = 'none'; sneeuwLoopt = false;
+  } else {
+    sneeuwMaat(); addEventListener('resize', sneeuwMaat);
+    requestAnimationFrame(sneeuwFrame);
+  }
+
   /* ===== Geluid (Web Audio: geen geluidsbestanden nodig) ===== */
   var ctx, master;
   function startAudio() {
@@ -599,6 +682,60 @@
     // 3. Feestelijk klokkenspel erachteraan
     [1046.5, 1318.5, 1568, 2093].forEach(function (fr, k) { piep(fr, 1.6, 0.16, 'sine', 0.35 + k * 0.11); });
   }
+  /* Kerstliedje als speeldoosje: "We Wish You a Merry Christmas" (traditioneel, rechtenvrij) */
+  var LIED = [['D4',1],
+    ['G4',1],['G4',.5],['A4',.5],['G4',.5],['F#4',.5], ['E4',1],['E4',1],['E4',1],
+    ['A4',1],['A4',.5],['B4',.5],['A4',.5],['G4',.5], ['F#4',1],['D4',1],['D4',1],
+    ['B4',1],['B4',.5],['C5',.5],['B4',.5],['A4',.5], ['G4',1],['E4',1],['D4',.5],['D4',.5],
+    ['E4',1],['A4',1],['F#4',1], ['G4',2],['D4',1],
+    ['G4',1],['G4',1],['G4',1], ['F#4',2],['F#4',1], ['G4',1],['F#4',1],['E4',1], ['D4',2],['A4',1],
+    ['B4',1],['A4',.5],['A4',.5],['G4',.5],['G4',.5], ['D5',1],['D4',1],['D4',.5],['D4',.5],
+    ['E4',1],['A4',1],['F#4',1], ['G4',2],['D4',1],
+    ['G4',1],['G4',.5],['A4',.5],['G4',.5],['F#4',.5], ['E4',1],['E4',1],['E4',1],
+    ['A4',1],['A4',.5],['B4',.5],['A4',.5],['G4',.5], ['F#4',1],['D4',1],['D4',1],
+    ['B4',1],['B4',.5],['C5',.5],['B4',.5],['A4',.5], ['G4',1],['E4',1],['D4',.5],['D4',.5],
+    ['E4',1],['A4',1],['F#4',1], ['G4',3]];
+  var BAS = ['G2','C3','A2','D3','B2','C3','D3','G2', 'G2','D3','A2','D3','G2','D3','C3','G2', 'G2','C3','A2','D3','B2','C3','D3','G2'];
+  var FREQ = { G2: 98, A2: 110, B2: 123.47, C3: 130.81, D3: 146.83, D4: 293.66, E4: 329.63, 'F#4': 369.99,
+               G4: 392, A4: 440, B4: 493.88, C5: 523.25, D5: 587.33 };
+  var muziekGain = null, muziekEinde = null, TEL = 0.4;
+  function speeldoosNoot(freq, t, vol, duur, uit) {
+    [[1, vol, 'sine'], [2, vol * 0.25, 'sine'], [3, vol * 0.08, 'sine']].forEach(function (d) {
+      var o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = d[2]; o.frequency.value = freq * d[0];
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(d[1], t + 0.006);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + duur);
+      o.connect(g); g.connect(uit); o.start(t); o.stop(t + duur + 0.05);
+    });
+  }
+  function speelLied() {
+    if (!ctx) return;
+    stopLied(true);
+    muziekGain = ctx.createGain(); muziekGain.gain.value = 1; muziekGain.connect(master);
+    var t = ctx.currentTime + 0.1, start = t;
+    LIED.forEach(function (n) { speeldoosNoot(FREQ[n[0]], t, 0.13, Math.max(0.7, n[1] * TEL * 2), muziekGain); t += n[1] * TEL; });
+    BAS.forEach(function (b, i) { speeldoosNoot(FREQ[b], start + (1 + i * 3) * TEL, 0.07, 1.4, muziekGain); });
+    var knop = $('muziek');
+    knop.classList.remove('uit'); knop.classList.add('speelt'); knop.setAttribute('aria-label', 'Muziek uitzetten');
+    clearTimeout(muziekEinde);
+    muziekEinde = setTimeout(function () { stopLied(true); }, (t - ctx.currentTime + 1) * 1000);
+  }
+  function stopLied(stil) {
+    if (muziekGain) {
+      var g = muziekGain; muziekGain = null;
+      g.gain.setTargetAtTime(0.0001, ctx.currentTime, 0.08);
+      setTimeout(function () { g.disconnect(); }, 600);
+    }
+    clearTimeout(muziekEinde);
+    var knop = $('muziek');
+    knop.classList.remove('speelt'); knop.classList.add('uit'); knop.setAttribute('aria-label', 'Muziek aanzetten');
+  }
+  $('muziek').addEventListener('click', function () {
+    if (!ctx) startAudio();
+    if (muziekGain) stopLied(); else speelLied();
+  });
+
   function tril(p) { if (navigator.vibrate) navigator.vibrate(p); }
 
   /* ===== Schermen ===== */
@@ -665,6 +802,8 @@
   function naarOnthulling() {
     verberg($('welkom'));
     toon($('onthulling'));
+    stopSneeuw();
+    $('muziek').hidden = false;
     setTimeout(function () { $('onthulling-titel').focus({ preventScroll: true }); }, 1200);
   }
 
@@ -687,12 +826,13 @@
       document.body.classList.add('schud');
       confetti();
       setTimeout(function () { document.body.classList.remove('schud'); }, 600);
+      setTimeout(speelLied, 1800);
       setTimeout(naarOnthulling, 4200);
     });
   });
 
   // Om zelf te testen: index.html#direct slaat het aftellen over
-  if (location.hash === '#direct') { verberg($('teaser')); toon($('onthulling')); }
+  if (location.hash === '#direct') { verberg($('teaser')); toon($('onthulling')); stopSneeuw(); $('muziek').hidden = false; $('muziek').classList.add('uit'); }
 
   /* ===== Detailblad ===== */
   var blad = $('blad'), achter = $('blad-achter'), galerij = $('galerij'), stippen = $('stippen'), vorigeFocus;
