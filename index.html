@@ -844,6 +844,9 @@
 
   $('open').addEventListener('click', function () {
     startAudio();
+    // Volledig scherm (werkt op Android/Chrome; iPhone negeert dit gewoon)
+    var el = document.documentElement, vol = el.requestFullscreen || el.webkitRequestFullscreen;
+    if (vol) { try { var r = vol.call(el, { navigationUI: 'hide' }); if (r && r.catch) r.catch(function () {}); } catch (e) {} }
     this.disabled = true;
     startAftellen();
   });
