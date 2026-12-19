@@ -265,50 +265,94 @@
   }
   .foto.leeg figcaption { display: none; }
 
-  /* ---------- Detailblad (hotel / restaurant) ---------- */
-  .blad-achter {
-    position: fixed; inset: 0; z-index: 30;
-    background: rgba(17, 27, 49, 0.55);
-    backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px);
+  /* ---------- Onthulling als verhaal in stappen ---------- */
+  #onthulling { overflow: hidden; }
+  .stap-pagina {
+    position: absolute; inset: 0;
+    overflow-y: auto; -webkit-overflow-scrolling: touch;
+    display: flex; flex-direction: column;
     opacity: 0; visibility: hidden;
-    transition: opacity 0.35s, visibility 0.35s;
+    transition: opacity 0.9s ease, visibility 0.9s;
   }
-  .blad-achter.open { opacity: 1; visibility: visible; }
-  .blad {
-    position: fixed; left: 0; right: 0; bottom: 0; z-index: 31;
-    max-height: 92vh;
-    max-width: 34rem;
-    margin: 0 auto;
-    background: var(--creme);
-    border-radius: 22px 22px 0 0;
-    overflow-y: auto;
-    overscroll-behavior: contain;
-    transform: translateY(105%);
-    visibility: hidden;
-    transition: transform 0.45s cubic-bezier(.2,.8,.2,1), visibility 0.45s;
-    padding-bottom: max(1.5rem, env(safe-area-inset-bottom));
+  .stap-pagina.actief { opacity: 1; visibility: visible; }
+  .stap-pagina .pagina-inhoud > *, .held-tekst > * { transition: opacity 0.9s ease, transform 0.9s ease; }
+  .stap-pagina:not(.actief) .pagina-inhoud > *, .stap-pagina:not(.actief) .held-tekst > * { opacity: 0; transform: translateY(10px); }
+
+  .held-vol { position: absolute; inset: 0; background: linear-gradient(160deg, #6d8fb3, #2c4a6e 55%, #1c2b4a); }
+  .held-vol .baai { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .held-vol .foto { position: absolute; inset: 0; border-radius: 0; background: transparent; }
+  .held-vol .foto.leeg .leeg-label { display: none; }
+  .held-vol::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(to bottom, rgba(17, 27, 49, 0.2) 0%, transparent 28%, transparent 50%, rgba(246, 240, 228, 0.82) 74%, var(--creme) 90%);
   }
-  .blad.open { transform: none; visibility: visible; }
-  .blad-sluit {
-    position: absolute; top: 0.9rem; right: 0.9rem; z-index: 4;
-    width: 2.25rem; height: 2.25rem; border-radius: 50%;
-    background: rgba(246, 240, 228, 0.92); color: var(--blauw);
-    display: grid; place-items: center; font-size: 1.4rem; line-height: 1;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+  .held-tekst {
+    position: relative; z-index: 2;
+    margin-top: auto;
+    text-align: center;
+    padding: 0 1.5rem max(2.75rem, env(safe-area-inset-bottom));
   }
-  .galerij { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+
+  .verder {
+    margin-top: 1.75rem;
+    display: inline-flex; align-items: center; gap: 0.55rem;
+    font-size: 0.74rem; letter-spacing: 0.16em; text-transform: uppercase;
+    color: var(--blauw);
+    padding: 0.75rem 1.35rem;
+    border: 1px solid var(--goud); border-radius: 999px;
+    background: rgba(246, 240, 228, 0.55);
+    transition: background 0.3s;
+  }
+  .verder:active { background: var(--creme-donker); }
+  .verder span { display: inline-block; color: var(--goud); animation: duw 2.2s ease-in-out infinite; }
+  @keyframes duw { 0%, 60%, 100% { transform: none; } 30% { transform: translateX(4px); } }
+
+  .pagina-inhoud {
+    width: 100%; max-width: 30rem;
+    margin: auto;
+    padding: max(3.75rem, calc(env(safe-area-inset-top) + 3rem)) 1.25rem max(2.5rem, env(safe-area-inset-bottom));
+    text-align: center;
+  }
+  .pagina-titel { font-size: clamp(2.4rem, 11vw, 3rem); margin-top: 0.15rem; }
+  .pagina-tekst {
+    font-family: var(--serif); font-style: italic; font-size: 1.2rem; line-height: 1.45;
+    color: var(--blauw-zacht);
+    margin: 0.6rem auto 0; max-width: 24rem;
+  }
+  .pagina-inhoud .strook { margin-top: 1.5rem; }
+  .pagina-inhoud .wanneer { margin-top: 1.25rem; }
+  .pagina-inhoud .programma { text-align: left; margin-top: 1.5rem; }
+
+  .voortgang {
+    position: absolute; z-index: 5; left: 0; right: 0;
+    top: max(1.1rem, calc(env(safe-area-inset-top) + 0.6rem));
+    display: flex; justify-content: center; gap: 0.45rem; pointer-events: none;
+  }
+  .voortgang i { width: 6px; height: 6px; border-radius: 50%; background: rgba(28, 43, 74, 0.18); transition: background 0.4s, transform 0.4s; }
+  .voortgang i.actief { background: var(--goud); transform: scale(1.35); }
+  #onthulling[data-stap="0"] .voortgang i { background: rgba(255, 255, 255, 0.45); }
+  #onthulling[data-stap="0"] .voortgang i.actief { background: #fff; }
+  .terug {
+    position: absolute; z-index: 6;
+    top: max(0.6rem, calc(env(safe-area-inset-top) + 0.1rem)); left: 0.6rem;
+    font-size: 0.8rem; color: var(--blauw-zacht); padding: 0.5rem 0.6rem;
+    transition: opacity 0.4s;
+  }
+  .terug[hidden] { display: none; }
+
+  .galerij {
+    display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
+    border-radius: 14px; box-shadow: 0 8px 24px rgba(28, 43, 74, 0.12);
+  }
   .galerij::-webkit-scrollbar { display: none; }
   .galerij .foto { flex: none; width: 100%; aspect-ratio: 4 / 3; border-radius: 0; scroll-snap-align: start; cursor: zoom-in; }
   .stippen { display: flex; justify-content: center; gap: 0.4rem; margin-top: 0.75rem; }
   .stippen i { width: 6px; height: 6px; border-radius: 50%; background: rgba(28, 43, 74, 0.2); transition: background 0.3s, transform 0.3s; }
   .stippen i.actief { background: var(--goud); transform: scale(1.3); }
-  .blad-tekst { padding: 1rem 1.5rem 0; }
-  .blad-tekst .wanneer { margin-bottom: 0.2rem; }
-  .blad-tekst h3 { font-size: 2rem; }
-  .blad-tekst p:not(.wanneer) { color: var(--blauw-zacht); margin-top: 0.75rem; font-size: 0.98rem; }
-  .chips { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 1rem; }
+  .chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.4rem; margin-top: 1rem; }
   .chips span { font-size: 0.78rem; padding: 0.3rem 0.7rem; border-radius: 999px; border: 1px solid var(--goud); }
-  .kaartlink { display: inline-block; margin-top: 1.25rem; color: var(--blauw); font-size: 0.9rem; font-weight: 600; text-decoration: none; border-bottom: 1px solid var(--goud); padding-bottom: 2px; }
+  .kaartlink { display: inline-block; margin-top: 1.1rem; color: var(--blauw); font-size: 0.85rem; font-weight: 600; text-decoration: none; border-bottom: 1px solid var(--goud); padding-bottom: 2px; }
+  .nog-eens { display: block; margin: 1.25rem auto 0; }
 
   /* Foto op volledig scherm */
   #groot {
@@ -388,10 +432,15 @@
 </section>
 <div id="flits"></div>
 
-<!-- 4. Onthulling -->
-<main id="onthulling" class="scherm verborgen" aria-hidden="true">
-  <header class="held">
-    <svg class="baai" viewBox="0 0 800 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<!-- 4. Onthulling: verhaal in stappen -->
+<main id="onthulling" class="scherm verborgen" aria-hidden="true" data-stap="0">
+  <div class="voortgang" aria-hidden="true"><i class="actief"></i><i></i><i></i><i></i><i></i></div>
+  <button type="button" class="terug" id="terug" hidden>‹ Terug</button>
+
+  <!-- Stap 0: San Sebastián -->
+  <section class="stap-pagina actief" aria-label="San Sebastián">
+    <div class="held-vol">
+      <svg class="baai" viewBox="0 0 800 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
       <defs>
         <linearGradient id="lucht" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0" stop-color="#1c2b4a"/><stop offset="0.55" stop-color="#4a6a92"/><stop offset="1" stop-color="#d9bd8c"/>
@@ -415,17 +464,64 @@
       <path d="M150 520 C200 450 290 425 400 424 C510 425 600 450 650 520Z" fill="#e8dcc3"/>
       <path d="M180 520 C230 465 310 445 400 444 C490 445 570 465 620 520Z" fill="#f6f0e4"/>
     </svg>
-    <figure class="foto" data-src="fotos/san-sebastian.jpg" data-leeg="La Concha" data-icoon="🌊"></figure>
-    <div class="held-titel">
+      <figure class="foto" data-src="fotos/san-sebastian.jpg" data-leeg="La Concha" data-icoon="🌊"></figure>
+    </div>
+    <div class="held-tekst">
       <h2 class="bestemming" id="onthulling-titel" tabindex="-1">San Sebastián</h2>
       <p class="data">19 t/m 21 maart 2027</p>
+      <button type="button" class="verder" data-naar="1">Ontdek onze reis <span aria-hidden="true">→</span></button>
     </div>
-  </header>
+  </section>
 
-  <div class="inhoud">
-    <hr class="scheiding">
+  <!-- Stap 1: Pintxos -->
+  <section class="stap-pagina" aria-label="Pintxos" aria-hidden="true">
+    <div class="pagina-inhoud">
+      <p class="wanneer">Door de oude stad</p>
+      <h2 class="pagina-titel" tabindex="-1">Pintxos</h2>
+      <p class="pagina-tekst">Van bar naar bar door de Parte Vieja, waar de hapjes op een stokje al op de toog staan te wachten. Een hapje hier, een glas txakoli daar.</p>
+      <div class="strook">
+      <figure class="foto" data-src="fotos/pintxos-1.jpg" data-leeg="Pintxos" data-icoon="🍢"><figcaption>Parte Vieja</figcaption></figure>
+      <figure class="foto" data-src="fotos/pintxos-2.jpg" data-leeg="Pintxos" data-icoon="🍤"><figcaption>Aan de bar</figcaption></figure>
+      <figure class="foto" data-src="fotos/pintxos-3.jpg" data-leeg="Pintxos" data-icoon="🍷"><figcaption>Proeven en kiezen</figcaption></figure>
+    </div>
+      <button type="button" class="verder" data-naar="2">Verder: een sterrendiner <span aria-hidden="true">→</span></button>
+    </div>
+  </section>
 
-    <ol class="programma">
+  <!-- Stap 2: Arzak -->
+  <section class="stap-pagina" aria-label="Arzak" aria-hidden="true">
+    <div class="pagina-inhoud">
+      <div class="galerij" id="galerij-arzak" data-blad="arzak"></div>
+      <div class="stippen" id="stippen-arzak"></div>
+      <p class="wanneer">Za 20 maart · 20:45</p>
+      <h2 class="pagina-titel" tabindex="-1">Diner bij Arzak</h2>
+      <p class="pagina-tekst">Een van de beroemdste restaurants van Spanje, met drie Michelinsterren. Vader Juan Mari en dochter Elena Arzak koken hier Baskische keuken op z’n avontuurlijkst.</p>
+      <div class="chips"><span>Tafel voor twee</span><span>20:45</span><span>Drie Michelinsterren</span></div>
+      <a class="kaartlink" href="https://www.google.com/maps/search/?api=1&amp;query=Arzak+San+Sebasti%C3%A1n" target="_blank" rel="noopener">Bekijk op de kaart →</a><br>
+      <button type="button" class="verder" data-naar="3">Verder: waar we slapen <span aria-hidden="true">→</span></button>
+    </div>
+  </section>
+
+  <!-- Stap 3: Hotel -->
+  <section class="stap-pagina" aria-label="Hotel Villa Favorita" aria-hidden="true">
+    <div class="pagina-inhoud">
+      <div class="galerij" id="galerij-hotel" data-blad="hotel"></div>
+      <div class="stippen" id="stippen-hotel"></div>
+      <p class="wanneer">Vr 19 – zo 21 maart</p>
+      <h2 class="pagina-titel" tabindex="-1">Hotel Villa Favorita</h2>
+      <p class="pagina-tekst">Een statige villa aan de boulevard van La Concha, met uitzicht over de baai. Wakker worden met de zee voor de deur, en dan aan het ontbijt.</p>
+      <div class="chips"><span>2 nachten</span><span>Met ontbijt</span><span>Aan de baai</span></div>
+      <a class="kaartlink" href="https://www.google.com/maps/search/?api=1&amp;query=Hotel+Villa+Favorita+San+Sebasti%C3%A1n" target="_blank" rel="noopener">Bekijk op de kaart →</a><br>
+      <button type="button" class="verder" data-naar="4">Verder: het reisschema <span aria-hidden="true">→</span></button>
+    </div>
+  </section>
+
+  <!-- Stap 4: Het plan -->
+  <section class="stap-pagina" aria-label="Het reisschema" aria-hidden="true">
+    <div class="pagina-inhoud">
+      <p class="wanneer">19 t/m 21 maart 2027</p>
+      <h2 class="pagina-titel" tabindex="-1">Het plan</h2>
+      <ol class="programma">
       <li>
         <div class="item">
           <span class="icoon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg></span>
@@ -437,7 +533,7 @@
         </div>
       </li>
       <li>
-        <button type="button" class="item" data-blad="hotel">
+        <button type="button" class="item" data-naar="3">
           <span class="icoon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-5h6v5"/></svg></span>
           <span class="item-tekst">
             <span class="wanneer">2 nachten, met ontbijt</span>
@@ -448,7 +544,7 @@
         </button>
       </li>
       <li>
-        <button type="button" class="item" data-blad="arzak">
+        <button type="button" class="item" data-naar="2">
           <span class="icoon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3v8a2 2 0 0 0 2 2v8M5 3v5a2 2 0 0 0 2 2M9 3v5a2 2 0 0 1-2 2M17 21V3c-2 1-3 4-3 7s1 4 3 4"/></svg></span>
           <span class="item-tekst">
             <span class="wanneer">Za 20 maart</span>
@@ -469,34 +565,12 @@
         </div>
       </li>
     </ol>
-
-    <h2 class="sectie-titel">Pintxos</h2>
-    <p class="sectie-sub">Van bar naar bar door de oude stad: een hapje op een stokje en een glas txakoli.</p>
-    <div class="strook">
-      <figure class="foto" data-src="fotos/pintxos-1.jpg" data-leeg="Pintxos" data-icoon="🍢"><figcaption>Parte Vieja</figcaption></figure>
-      <figure class="foto" data-src="fotos/pintxos-2.jpg" data-leeg="Pintxos" data-icoon="🍤"><figcaption>Aan de bar</figcaption></figure>
-      <figure class="foto" data-src="fotos/pintxos-3.jpg" data-leeg="Pintxos" data-icoon="🍷"><figcaption>Proeven en kiezen</figcaption></figure>
+      <svg class="hulst" width="64" height="28" viewBox="0 0 64 28" aria-hidden="true" style="margin-top:2.25rem;margin-bottom:0"><use href="#hulsttak"/></svg>
+      <p class="afsluiting" style="margin-top:0.5rem">Fijne kerst! ♥</p>
+      <button type="button" class="verder nog-eens" data-naar="0"><span aria-hidden="true" style="animation:none">↺</span> Nog een keer</button>
     </div>
-
-    <svg class="hulst" width="64" height="28" viewBox="0 0 64 28" aria-hidden="true" style="margin-top:2.5rem;margin-bottom:0"><use href="#hulsttak"/></svg>
-    <p class="afsluiting" style="margin-top:0.5rem">Fijne kerst! ♥</p>
-  </div>
+  </section>
 </main>
-
-<!-- Detailblad -->
-<div class="blad-achter" id="blad-achter"></div>
-<div class="blad" id="blad" role="dialog" aria-modal="true" aria-labelledby="blad-titel" aria-hidden="true">
-  <button type="button" class="blad-sluit" id="blad-sluit" aria-label="Sluiten">×</button>
-  <div class="galerij" id="galerij"></div>
-  <div class="stippen" id="stippen"></div>
-  <div class="blad-tekst">
-    <p class="wanneer" id="blad-wanneer"></p>
-    <h3 id="blad-titel"></h3>
-    <p id="blad-omschrijving"></p>
-    <div class="chips" id="blad-chips"></div>
-    <a class="kaartlink" id="blad-kaart" target="_blank" rel="noopener">Bekijk op de kaart →</a>
-  </div>
-</div>
 
 <div id="groot" role="dialog" aria-label="Foto"><img alt=""></div>
 
@@ -738,7 +812,7 @@
     verberg($('welkom'));
     toon($('onthulling'));
     stopSneeuw();
-    setTimeout(function () { $('onthulling-titel').focus({ preventScroll: true }); }, 1200);
+    gaNaar(0);
   }
 
   $('open').addEventListener('click', function () {
@@ -769,22 +843,38 @@
   }
 
   // Om zelf te testen: index.html#direct slaat het aftellen over
-  if (location.hash === '#direct') { verberg($('teaser')); toon($('onthulling')); stopSneeuw(); }
+  if (location.hash === '#direct') { verberg($('teaser')); toon($('onthulling')); stopSneeuw(); setTimeout(function () { gaNaar(0); }, 0); }
 
-  /* ===== Detailblad ===== */
-  var blad = $('blad'), achter = $('blad-achter'), galerij = $('galerij'), stippen = $('stippen'), vorigeFocus;
+  /* ===== Verhaal in stappen ===== */
+  var onthulling = $('onthulling'), stappen = Array.prototype.slice.call(document.querySelectorAll('.stap-pagina'));
+  var stipjes = onthulling.querySelectorAll('.voortgang i'), huidig = 0;
 
-  function openBlad(sleutel) {
-    var b = BLADEN[sleutel];
-    vorigeFocus = document.activeElement;
-    $('blad-wanneer').textContent = b.wanneer;
-    $('blad-titel').textContent = b.titel;
-    $('blad-omschrijving').textContent = b.tekst;
-    $('blad-kaart').href = b.kaart;
-    var chips = $('blad-chips'); chips.innerHTML = '';
-    b.chips.forEach(function (c) { var s = document.createElement('span'); s.textContent = c; chips.appendChild(s); });
-    galerij.innerHTML = ''; stippen.innerHTML = '';
-    // Foto's die niet bestaan overslaan (alleen als er minstens één wél is)
+  function gaNaar(i) {
+    if (i < 0 || i >= stappen.length) return;
+    stappen[huidig].classList.remove('actief');
+    stappen[huidig].setAttribute('aria-hidden', 'true');
+    huidig = i;
+    var st = stappen[i];
+    st.querySelectorAll('.galerij[data-blad]').forEach(bouwGalerij);
+    st.scrollTop = 0;
+    st.classList.add('actief');
+    st.removeAttribute('aria-hidden');
+    onthulling.dataset.stap = i;
+    Array.prototype.forEach.call(stipjes, function (s, k) { s.classList.toggle('actief', k === i); });
+    $('terug').hidden = i === 0;
+    var kop = st.querySelector('h2');
+    setTimeout(function () { if (kop) kop.focus({ preventScroll: true }); }, 900);
+  }
+  document.querySelectorAll('[data-naar]').forEach(function (k) {
+    k.addEventListener('click', function () { gaNaar(+k.dataset.naar); });
+  });
+  $('terug').addEventListener('click', function () { gaNaar(huidig - 1); });
+
+  /* Fotogalerijen (Arzak, hotel): pas opbouwen als je er komt, ontbrekende foto's overslaan */
+  function bouwGalerij(galerij) {
+    if (galerij.dataset.klaar) return;
+    galerij.dataset.klaar = '1';
+    var b = BLADEN[galerij.dataset.blad], stippen = $('stippen-' + galerij.dataset.blad);
     var fotos = b.fotos.filter(function (f) { return !ontbreekt(f[0]); });
     if (!fotos.length) fotos = b.fotos.slice(0, 1);
     fotos.forEach(function (f, i) {
@@ -799,43 +889,20 @@
       galerij.appendChild(fig);
       var s = document.createElement('i'); if (i === 0) s.className = 'actief'; stippen.appendChild(s);
     });
-    galerij.scrollLeft = 0;
-    blad.scrollTop = 0;
-    achter.classList.add('open');
-    blad.classList.add('open');
-    blad.removeAttribute('aria-hidden');
-    $('blad-sluit').focus({ preventScroll: true });
+    if (fotos.length < 2) stippen.style.display = 'none';
+    galerij.addEventListener('scroll', function () {
+      var k = Math.round(galerij.scrollLeft / galerij.clientWidth);
+      Array.prototype.forEach.call(stippen.children, function (s, n) { s.classList.toggle('actief', n === k); });
+    }, { passive: true });
   }
-  function sluitBlad() {
-    achter.classList.remove('open');
-    blad.classList.remove('open');
-    blad.setAttribute('aria-hidden', 'true');
-    if (vorigeFocus) vorigeFocus.focus({ preventScroll: true });
-  }
-  galerij.addEventListener('scroll', function () {
-    var i = Math.round(galerij.scrollLeft / galerij.clientWidth);
-    Array.prototype.forEach.call(stippen.children, function (s, k) { s.classList.toggle('actief', k === i); });
-  }, { passive: true });
 
-  document.querySelectorAll('[data-blad]').forEach(function (knop) {
-    knop.addEventListener('click', function () { openBlad(knop.dataset.blad); });
-  });
-  $('blad-sluit').addEventListener('click', sluitBlad);
-  achter.addEventListener('click', sluitBlad);
   $('groot').addEventListener('click', function () { this.classList.remove('open'); });
   document.addEventListener('keydown', function (e) {
-    if (e.key !== 'Escape') return;
-    if ($('groot').classList.contains('open')) $('groot').classList.remove('open');
-    else if (blad.classList.contains('open')) sluitBlad();
+    if ($('groot').classList.contains('open')) { if (e.key === 'Escape') $('groot').classList.remove('open'); return; }
+    if (onthulling.classList.contains('verborgen')) return;
+    if (e.key === 'ArrowRight') gaNaar(huidig + 1);
+    if (e.key === 'ArrowLeft') gaNaar(huidig - 1);
   });
-
-  // Omlaag vegen (bovenaan het blad) sluit het blad
-  var veegStart = null;
-  blad.addEventListener('touchstart', function (e) { veegStart = blad.scrollTop <= 0 ? e.touches[0].clientY : null; }, { passive: true });
-  blad.addEventListener('touchend', function (e) {
-    if (veegStart !== null && e.changedTouches[0].clientY - veegStart > 90) sluitBlad();
-    veegStart = null;
-  }, { passive: true });
 })();
 </script>
 </body>
