@@ -478,7 +478,8 @@
         ['fotos/arzak-menu.jpg', 'Het menu', '📜'],
         ['fotos/arzak-gerecht-1.jpg', 'Gerecht', '🦐'],
         ['fotos/arzak-gerecht-2.jpg', 'Gerecht', '🐟'],
-        ['fotos/arzak-gerecht-3.jpg', 'Dessert', '🍫']
+        ['fotos/arzak-gerecht-3.jpg', 'Dessert', '🍫'],
+        ['fotos/arzak-gerecht-4.jpg', 'Dessert', '🥚']
       ]
     }
   };
@@ -508,10 +509,11 @@
     vulFoto(f, f.dataset.src, f.dataset.leeg, f.dataset.icoon);
   });
   // Alles meteen laden, zodat het ook zonder internet werkt zodra de pagina open is
-  var voorraad = [];
+  var voorraad = {};
   Object.keys(BLADEN).forEach(function (k) {
-    BLADEN[k].fotos.forEach(function (f) { var i = new Image(); i.src = f[0]; voorraad.push(i); });
+    BLADEN[k].fotos.forEach(function (f) { var i = new Image(); i.src = f[0]; voorraad[f[0]] = i; });
   });
+  function ontbreekt(src) { var i = voorraad[src]; return i && i.complete && i.naturalWidth === 0; }
 
   /* ===== Geluid (Web Audio: geen geluidsbestanden nodig) ===== */
   var ctx, master;
@@ -680,7 +682,10 @@
     var chips = $('blad-chips'); chips.innerHTML = '';
     b.chips.forEach(function (c) { var s = document.createElement('span'); s.textContent = c; chips.appendChild(s); });
     galerij.innerHTML = ''; stippen.innerHTML = '';
-    b.fotos.forEach(function (f, i) {
+    // Foto's die niet bestaan overslaan (alleen als er minstens één wél is)
+    var fotos = b.fotos.filter(function (f) { return !ontbreekt(f[0]); });
+    if (!fotos.length) fotos = b.fotos.slice(0, 1);
+    fotos.forEach(function (f, i) {
       var fig = document.createElement('figure');
       fig.className = 'foto';
       var cap = document.createElement('figcaption'); cap.textContent = f[1]; fig.appendChild(cap);
