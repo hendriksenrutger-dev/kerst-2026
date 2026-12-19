@@ -346,7 +346,7 @@
       <circle class="baan" cx="50" cy="50" r="46"/>
       <circle class="rest" id="ring" cx="50" cy="50" r="46"/>
     </svg>
-    <div class="getal" id="getal">15</div>
+    <div class="getal" id="getal">10</div>
   </div>
   <p class="aftel-sub" id="aftel-sub"></p>
 </section>
@@ -483,7 +483,7 @@
     }
   };
 
-  var AFTEL_SECONDEN = 15;
+  var AFTEL_SECONDEN = 10;
   var $ = function (id) { return document.getElementById(id); };
 
   /* ===== Foto's: laden, met nette placeholder als een foto (nog) ontbreekt ===== */
@@ -581,7 +581,7 @@
   /* ===== Aftellen ===== */
   var ring = $('ring'), omtrek = 2 * Math.PI * 46;
   ring.style.strokeDasharray = omtrek;
-  var teksten = { 10: 'Nog even…', 5: 'Bijna!', 3: 'Klaar?' };
+  var teksten = { 8: 'Nog even…', 5: 'Bijna!', 3: 'Klaar?' };
 
   function aftellen(klaar) {
     var start = performance.now(), vorige = null, getal = $('getal');
