@@ -335,7 +335,9 @@
   .terug {
     position: absolute; z-index: 6;
     top: max(0.6rem, calc(env(safe-area-inset-top) + 0.1rem)); left: 0.6rem;
-    font-size: 0.8rem; color: var(--blauw-zacht); padding: 0.5rem 0.6rem;
+    font-size: 0.8rem; color: var(--blauw-zacht); padding: 0.45rem 0.85rem;
+    background: rgba(246, 240, 228, 0.92); border-radius: 999px;
+    box-shadow: 0 2px 10px rgba(28, 43, 74, 0.08);
     transition: opacity 0.4s;
   }
   .terug[hidden] { display: none; }
@@ -352,7 +354,13 @@
   .chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.4rem; margin-top: 1rem; }
   .chips span { font-size: 0.78rem; padding: 0.3rem 0.7rem; border-radius: 999px; border: 1px solid var(--goud); }
   .kaartlink { display: inline-block; margin-top: 1.1rem; color: var(--blauw); font-size: 0.85rem; font-weight: 600; text-decoration: none; border-bottom: 1px solid var(--goud); padding-bottom: 2px; }
-  .nog-eens { display: block; margin: 1.25rem auto 0; }
+  .tips { list-style: none; text-align: left; margin: 1.5rem 0 0; display: grid; gap: 0.6rem; }
+  .tips li { display: flex; gap: 0.8rem; align-items: flex-start; background: #fffaf1; border: 1px solid var(--creme-donker); border-radius: 14px; padding: 0.8rem 0.9rem; }
+  .tips li > span { font-size: 1.3rem; line-height: 1.3; }
+  .tips strong { display: block; font-family: var(--serif); font-size: 1.15rem; font-weight: 600; color: var(--blauw); }
+  .tips div { font-size: 0.9rem; color: var(--blauw-zacht); }
+  .sub-titel { font-size: 2.1rem; margin-top: 2.5rem; }
+  .pagina-tekst.klein { font-size: 1.05rem; margin-top: 1rem; }
 
   /* Foto op volledig scherm */
   #groot {
@@ -432,13 +440,12 @@
 </section>
 <div id="flits"></div>
 
-<!-- 4. Onthulling: verhaal in stappen -->
-<main id="onthulling" class="scherm verborgen" aria-hidden="true" data-stap="0">
-  <div class="voortgang" aria-hidden="true"><i class="actief"></i><i></i><i></i><i></i><i></i></div>
+<!-- 4. Onthulling: San Sebastián → onze reis (menu) → detailpagina's -->
+<main id="onthulling" class="scherm verborgen" aria-hidden="true" data-stap="start">
   <button type="button" class="terug" id="terug" hidden>‹ Terug</button>
 
-  <!-- Stap 0: San Sebastián -->
-  <section class="stap-pagina actief" aria-label="San Sebastián">
+  <!-- Start: San Sebastián -->
+  <section class="stap-pagina actief" data-id="start" aria-label="San Sebastián">
     <div class="held-vol">
       <svg class="baai" viewBox="0 0 800 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
       <defs>
@@ -469,59 +476,27 @@
     <div class="held-tekst">
       <h2 class="bestemming" id="onthulling-titel" tabindex="-1">San Sebastián</h2>
       <p class="data">19 t/m 21 maart 2027</p>
-      <button type="button" class="verder" data-naar="1">Ontdek onze reis <span aria-hidden="true">→</span></button>
+      <button type="button" class="verder" data-naar="reis">Ontdek onze reis <span aria-hidden="true">→</span></button>
     </div>
   </section>
 
-  <!-- Stap 1: Pintxos -->
-  <section class="stap-pagina" aria-label="Pintxos" aria-hidden="true">
-    <div class="pagina-inhoud">
-      <p class="wanneer">Door de oude stad</p>
-      <h2 class="pagina-titel" tabindex="-1">Pintxos</h2>
-      <p class="pagina-tekst">Van bar naar bar door de Parte Vieja, waar de hapjes op een stokje al op de toog staan te wachten. Een hapje hier, een glas txakoli daar.</p>
-      <div class="strook">
-      <figure class="foto" data-src="fotos/pintxos-1.jpg" data-leeg="Pintxos" data-icoon="🍢"><figcaption>Parte Vieja</figcaption></figure>
-      <figure class="foto" data-src="fotos/pintxos-2.jpg" data-leeg="Pintxos" data-icoon="🍤"><figcaption>Aan de bar</figcaption></figure>
-      <figure class="foto" data-src="fotos/pintxos-3.jpg" data-leeg="Pintxos" data-icoon="🍷"><figcaption>Proeven en kiezen</figcaption></figure>
-    </div>
-      <button type="button" class="verder" data-naar="2">Verder: een sterrendiner <span aria-hidden="true">→</span></button>
-    </div>
-  </section>
-
-  <!-- Stap 2: Arzak -->
-  <section class="stap-pagina" aria-label="Arzak" aria-hidden="true">
-    <div class="pagina-inhoud">
-      <div class="galerij" id="galerij-arzak" data-blad="arzak"></div>
-      <div class="stippen" id="stippen-arzak"></div>
-      <p class="wanneer">Za 20 maart · 20:45</p>
-      <h2 class="pagina-titel" tabindex="-1">Diner bij Arzak</h2>
-      <p class="pagina-tekst">Een van de beroemdste restaurants van Spanje, met drie Michelinsterren. Vader Juan Mari en dochter Elena Arzak koken hier Baskische keuken op z’n avontuurlijkst.</p>
-      <div class="chips"><span>Tafel voor twee</span><span>20:45</span><span>Drie Michelinsterren</span></div>
-      <a class="kaartlink" href="https://www.google.com/maps/search/?api=1&amp;query=Arzak+San+Sebasti%C3%A1n" target="_blank" rel="noopener">Bekijk op de kaart →</a><br>
-      <button type="button" class="verder" data-naar="3">Verder: waar we slapen <span aria-hidden="true">→</span></button>
-    </div>
-  </section>
-
-  <!-- Stap 3: Hotel -->
-  <section class="stap-pagina" aria-label="Hotel Villa Favorita" aria-hidden="true">
-    <div class="pagina-inhoud">
-      <div class="galerij" id="galerij-hotel" data-blad="hotel"></div>
-      <div class="stippen" id="stippen-hotel"></div>
-      <p class="wanneer">Vr 19 – zo 21 maart</p>
-      <h2 class="pagina-titel" tabindex="-1">Hotel Villa Favorita</h2>
-      <p class="pagina-tekst">Een statige villa aan de boulevard van La Concha, met uitzicht over de baai. Wakker worden met de zee voor de deur, en dan aan het ontbijt.</p>
-      <div class="chips"><span>2 nachten</span><span>Met ontbijt</span><span>Aan de baai</span></div>
-      <a class="kaartlink" href="https://www.google.com/maps/search/?api=1&amp;query=Hotel+Villa+Favorita+San+Sebasti%C3%A1n" target="_blank" rel="noopener">Bekijk op de kaart →</a><br>
-      <button type="button" class="verder" data-naar="4">Verder: het reisschema <span aria-hidden="true">→</span></button>
-    </div>
-  </section>
-
-  <!-- Stap 4: Het plan -->
-  <section class="stap-pagina" aria-label="Het reisschema" aria-hidden="true">
+  <!-- Onze reis: het programma, alles aantikbaar -->
+  <section class="stap-pagina" data-id="reis" aria-label="Onze reis" aria-hidden="true">
     <div class="pagina-inhoud">
       <p class="wanneer">19 t/m 21 maart 2027</p>
-      <h2 class="pagina-titel" tabindex="-1">Het plan</h2>
+      <h2 class="pagina-titel" tabindex="-1">Onze reis</h2>
       <ol class="programma">
+      <li>
+        <button type="button" class="item" data-naar="stad">
+          <span class="icoon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 15c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2M2 19c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2M7 11l3-6 3 4 2-2 3 4"/></svg></span>
+          <span class="item-tekst">
+            <span class="wanneer">Drie dagen</span>
+            <span class="wat">San Sebastián</span>
+            <span class="detail">De stad, de baai en de pintxos</span>
+          </span>
+          <span class="bekijk">Bekijk <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg></span>
+        </button>
+      </li>
       <li>
         <div class="item">
           <span class="icoon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg></span>
@@ -533,7 +508,7 @@
         </div>
       </li>
       <li>
-        <button type="button" class="item" data-naar="3">
+        <button type="button" class="item" data-naar="hotel">
           <span class="icoon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-5h6v5"/></svg></span>
           <span class="item-tekst">
             <span class="wanneer">2 nachten, met ontbijt</span>
@@ -544,7 +519,7 @@
         </button>
       </li>
       <li>
-        <button type="button" class="item" data-naar="2">
+        <button type="button" class="item" data-naar="arzak">
           <span class="icoon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3v8a2 2 0 0 0 2 2v8M5 3v5a2 2 0 0 0 2 2M9 3v5a2 2 0 0 1-2 2M17 21V3c-2 1-3 4-3 7s1 4 3 4"/></svg></span>
           <span class="item-tekst">
             <span class="wanneer">Za 20 maart</span>
@@ -567,7 +542,59 @@
     </ol>
       <svg class="hulst" width="64" height="28" viewBox="0 0 64 28" aria-hidden="true" style="margin-top:2.25rem;margin-bottom:0"><use href="#hulsttak"/></svg>
       <p class="afsluiting" style="margin-top:0.5rem">Fijne kerst! ♥</p>
-      <button type="button" class="verder nog-eens" data-naar="0"><span aria-hidden="true" style="animation:none">↺</span> Nog een keer</button>
+    </div>
+  </section>
+
+  <!-- San Sebastián: de stad en de pintxos -->
+  <section class="stap-pagina" data-id="stad" aria-label="San Sebastián en pintxos" aria-hidden="true">
+    <div class="pagina-inhoud">
+      <p class="wanneer">Donostia, Baskenland</p>
+      <h2 class="pagina-titel" tabindex="-1">San Sebastián</h2>
+      <p class="pagina-tekst">Een stad aan zee, ingeklemd tussen groene heuvels, rond een baai in de vorm van een schelp. Met in het midden het eilandje Santa Clara.</p>
+      <ul class="tips">
+        <li><span aria-hidden="true">🐚</span><div><strong>La Concha</strong>Over de boulevard langs het strand, van de oude stad tot aan het eind van de baai.</div></li>
+        <li><span aria-hidden="true">🚡</span><div><strong>Monte Igueldo</strong>Met het oude kabeltreintje naar boven, voor het mooiste uitzicht over de baai.</div></li>
+        <li><span aria-hidden="true">🌊</span><div><strong>Peine del Viento</strong>De beroemde ijzeren beelden van Chillida, waar de golven tegen de rotsen slaan.</div></li>
+        <li><span aria-hidden="true">🏘️</span><div><strong>Parte Vieja</strong>De oude stad: smalle straatjes vol bars, en ’s avonds het gezelligst.</div></li>
+      </ul>
+
+      <h3 class="sub-titel">Pintxos</h3>
+      <p class="pagina-tekst">Hier eet je van bar naar bar. De hapjes op een stokje staan al op de toog te wachten: je pakt wat je wilt, met een glas txakoli erbij.</p>
+      <div class="strook">
+      <figure class="foto" data-src="fotos/pintxos-1.jpg" data-leeg="Pintxos" data-icoon="🍢"><figcaption>Parte Vieja</figcaption></figure>
+      <figure class="foto" data-src="fotos/pintxos-2.jpg" data-leeg="Pintxos" data-icoon="🍤"><figcaption>Aan de bar</figcaption></figure>
+      <figure class="foto" data-src="fotos/pintxos-3.jpg" data-leeg="Pintxos" data-icoon="🍷"><figcaption>Proeven en kiezen</figcaption></figure>
+    </div>
+      <p class="pagina-tekst klein">Tip: probeer een <em>Gilda</em>, de klassieker met ansjovis, olijf en pepertje op een prikker.</p>
+      <button type="button" class="verder" data-naar="reis"><span aria-hidden="true" style="animation:none">‹</span> Terug naar onze reis</button>
+    </div>
+  </section>
+
+  <!-- Arzak -->
+  <section class="stap-pagina" data-id="arzak" aria-label="Arzak" aria-hidden="true">
+    <div class="pagina-inhoud">
+      <div class="galerij" id="galerij-arzak" data-blad="arzak"></div>
+      <div class="stippen" id="stippen-arzak"></div>
+      <p class="wanneer">Za 20 maart · 20:45</p>
+      <h2 class="pagina-titel" tabindex="-1">Diner bij Arzak</h2>
+      <p class="pagina-tekst">Een van de beroemdste restaurants van Spanje, met drie Michelinsterren. Vader Juan Mari en dochter Elena Arzak koken hier Baskische keuken op z’n avontuurlijkst.</p>
+      <div class="chips"><span>Tafel voor twee</span><span>20:45</span><span>Drie Michelinsterren</span></div>
+      <a class="kaartlink" href="https://www.google.com/maps/search/?api=1&amp;query=Arzak+San+Sebasti%C3%A1n" target="_blank" rel="noopener">Bekijk op de kaart →</a><br>
+      <button type="button" class="verder" data-naar="reis"><span aria-hidden="true" style="animation:none">‹</span> Terug naar onze reis</button>
+    </div>
+  </section>
+
+  <!-- Hotel -->
+  <section class="stap-pagina" data-id="hotel" aria-label="Hotel Villa Favorita" aria-hidden="true">
+    <div class="pagina-inhoud">
+      <div class="galerij" id="galerij-hotel" data-blad="hotel"></div>
+      <div class="stippen" id="stippen-hotel"></div>
+      <p class="wanneer">Vr 19 – zo 21 maart</p>
+      <h2 class="pagina-titel" tabindex="-1">Hotel Villa Favorita</h2>
+      <p class="pagina-tekst">Een statige villa aan de boulevard van La Concha, met uitzicht over de baai. Wakker worden met de zee voor de deur, en dan aan het ontbijt.</p>
+      <div class="chips"><span>2 nachten</span><span>Met ontbijt</span><span>Aan de baai</span></div>
+      <a class="kaartlink" href="https://www.google.com/maps/search/?api=1&amp;query=Hotel+Villa+Favorita+San+Sebasti%C3%A1n" target="_blank" rel="noopener">Bekijk op de kaart →</a><br>
+      <button type="button" class="verder" data-naar="reis"><span aria-hidden="true" style="animation:none">‹</span> Terug naar onze reis</button>
     </div>
   </section>
 </main>
@@ -812,7 +839,7 @@
     verberg($('welkom'));
     toon($('onthulling'));
     stopSneeuw();
-    gaNaar(0);
+    gaNaar('start');
   }
 
   $('open').addEventListener('click', function () {
@@ -843,32 +870,32 @@
   }
 
   // Om zelf te testen: index.html#direct slaat het aftellen over
-  if (location.hash === '#direct') { verberg($('teaser')); toon($('onthulling')); stopSneeuw(); setTimeout(function () { gaNaar(0); }, 0); }
+  if (location.hash === '#direct') { verberg($('teaser')); toon($('onthulling')); stopSneeuw(); setTimeout(function () { gaNaar('start'); }, 0); }
 
-  /* ===== Verhaal in stappen ===== */
-  var onthulling = $('onthulling'), stappen = Array.prototype.slice.call(document.querySelectorAll('.stap-pagina'));
-  var stipjes = onthulling.querySelectorAll('.voortgang i'), huidig = 0;
+  /* ===== Pagina's na de onthulling: start → onze reis (menu) → stad / arzak / hotel ===== */
+  var onthulling = $('onthulling'), paginas = {}, huidig = 'start';
+  document.querySelectorAll('.stap-pagina').forEach(function (p) { paginas[p.dataset.id] = p; });
+  var vorigeVan = { reis: 'start', stad: 'reis', arzak: 'reis', hotel: 'reis' };
 
-  function gaNaar(i) {
-    if (i < 0 || i >= stappen.length) return;
-    stappen[huidig].classList.remove('actief');
-    stappen[huidig].setAttribute('aria-hidden', 'true');
-    huidig = i;
-    var st = stappen[i];
+  function gaNaar(id) {
+    var st = paginas[id];
+    if (!st) return;
+    paginas[huidig].classList.remove('actief');
+    paginas[huidig].setAttribute('aria-hidden', 'true');
+    huidig = id;
     st.querySelectorAll('.galerij[data-blad]').forEach(bouwGalerij);
     st.scrollTop = 0;
     st.classList.add('actief');
     st.removeAttribute('aria-hidden');
-    onthulling.dataset.stap = i;
-    Array.prototype.forEach.call(stipjes, function (s, k) { s.classList.toggle('actief', k === i); });
-    $('terug').hidden = i === 0;
+    onthulling.dataset.stap = id;
+    $('terug').hidden = id === 'start';
     var kop = st.querySelector('h2');
     setTimeout(function () { if (kop) kop.focus({ preventScroll: true }); }, 900);
   }
   document.querySelectorAll('[data-naar]').forEach(function (k) {
-    k.addEventListener('click', function () { gaNaar(+k.dataset.naar); });
+    k.addEventListener('click', function () { gaNaar(k.dataset.naar); });
   });
-  $('terug').addEventListener('click', function () { gaNaar(huidig - 1); });
+  $('terug').addEventListener('click', function () { gaNaar(vorigeVan[huidig]); });
 
   /* Fotogalerijen (Arzak, hotel): pas opbouwen als je er komt, ontbrekende foto's overslaan */
   function bouwGalerij(galerij) {
@@ -900,8 +927,7 @@
   document.addEventListener('keydown', function (e) {
     if ($('groot').classList.contains('open')) { if (e.key === 'Escape') $('groot').classList.remove('open'); return; }
     if (onthulling.classList.contains('verborgen')) return;
-    if (e.key === 'ArrowRight') gaNaar(huidig + 1);
-    if (e.key === 'ArrowLeft') gaNaar(huidig - 1);
+    if ((e.key === 'ArrowLeft' || e.key === 'Escape') && vorigeVan[huidig]) gaNaar(vorigeVan[huidig]);
   });
 })();
 </script>
