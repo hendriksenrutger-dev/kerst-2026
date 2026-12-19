@@ -1,0 +1,23 @@
+Zet hier de foto's neer, met precies deze bestandsnamen (kleine letters, .jpg).
+Ontbreekt er een, dan toont de pagina een nette placeholder.
+
+Na de opening
+  san-sebastian.jpg      grote foto bovenaan (bijv. de baai La Concha), liggend
+  pintxos-1.jpg          pintxos-strook, staand werkt het mooist
+  pintxos-2.jpg
+  pintxos-3.jpg
+
+Hotel Villa Favorita (tik op "Bekijk")
+  hotel-buiten.jpg       het hotel van buiten
+  hotel-kamer.jpg        de kamer
+  hotel-uitzicht.jpg     uitzicht / de baai
+
+Arzak (tik op "Bekijk")
+  arzak-restaurant.jpg   het restaurant
+  arzak-menu.jpg         het menu
+  arzak-gerecht-1.jpg    gerechten
+  arzak-gerecht-2.jpg
+  arzak-gerecht-3.jpg    (dessert)
+
+Tip: maak ze ongeveer 1600 px breed en kleiner dan 400 KB, dan laadt alles snel.
+Geen boekingsbevestigingen of vouchers als foto gebruiken: de site is openbaar.
