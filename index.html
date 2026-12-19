@@ -243,7 +243,8 @@
   }
   .foto .leeg-label span { font-size: 2rem; font-style: normal; }
   .foto.leeg .leeg-label { display: grid; }
-  .held .foto.leeg .leeg-label { color: rgba(246, 240, 228, 0.85); padding-bottom: 40%; }
+  .held .foto.leeg .leeg-label { display: none; }
+  .held .baai { position: absolute; inset: 0; width: 100%; height: 100%; }
 
   .strook {
     display: flex;
@@ -364,6 +365,30 @@
 <!-- 4. Onthulling -->
 <main id="onthulling" class="scherm verborgen" aria-hidden="true">
   <header class="held">
+    <svg class="baai" viewBox="0 0 800 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="lucht" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#1c2b4a"/><stop offset="0.55" stop-color="#4a6a92"/><stop offset="1" stop-color="#d9bd8c"/>
+        </linearGradient>
+        <linearGradient id="zee" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#3d5a80"/><stop offset="1" stop-color="#1c2b4a"/>
+        </linearGradient>
+      </defs>
+      <rect width="800" height="520" fill="url(#lucht)"/>
+      <g fill="#f6f0e4" opacity="0.8">
+        <circle cx="260" cy="70" r="1.2"/><circle cx="340" cy="40" r="1"/><circle cx="450" cy="85" r="1.3"/><circle cx="530" cy="50" r="1"/><circle cx="500" cy="140" r="0.9"/><circle cx="295" cy="150" r="0.9"/><circle cx="390" cy="110" r="0.8"/><circle cx="120" cy="90" r="1"/><circle cx="660" cy="100" r="1.1"/><circle cx="720" cy="40" r="0.9"/>
+      </g>
+      <circle cx="400" cy="282" r="42" fill="#e6c27a" opacity="0.92"/>
+      <path d="M0 250 C80 225 170 220 240 255 C290 280 320 300 350 312 L0 322Z" fill="#2c4466"/>
+      <path d="M800 245 C720 220 620 228 560 262 C520 285 490 302 455 312 L800 322Z" fill="#2c4466"/>
+      <rect y="318" width="800" height="202" fill="url(#zee)"/>
+      <path d="M395 318 C400 307 420 305 432 318Z" fill="#1c2b4a"/>
+      <g stroke="#e6c27a" stroke-linecap="round" opacity="0.7">
+        <path d="M365 336h70" stroke-width="2"/><path d="M350 352h100" stroke-width="1.5" opacity="0.7"/><path d="M375 368h50" stroke-width="1.5" opacity="0.6"/><path d="M340 386h120" stroke-width="1" opacity="0.5"/>
+      </g>
+      <path d="M150 520 C200 450 290 425 400 424 C510 425 600 450 650 520Z" fill="#e8dcc3"/>
+      <path d="M180 520 C230 465 310 445 400 444 C490 445 570 465 620 520Z" fill="#f6f0e4"/>
+    </svg>
     <figure class="foto" data-src="fotos/san-sebastian.jpg" data-leeg="La Concha" data-icoon="🌊"></figure>
     <div class="held-titel">
       <h2 class="bestemming" id="onthulling-titel" tabindex="-1">San Sebastián</h2>
