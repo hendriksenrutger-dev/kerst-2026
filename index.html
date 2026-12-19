@@ -709,17 +709,24 @@
       o.connect(g); g.connect(uit); o.start(t); o.stop(t + duur + 0.05);
     });
   }
-  function speelLied() {
-    if (!ctx) return;
+  // Eén couplet (voor het aftellen): tot en met "...and a happy new year"
+  var COUPLET = LIED.slice(0, LIED.findIndex(function (n, i) { return i > 0 && n[0] === 'G4' && n[1] === 2; })).concat([['G4', 3]]);
+  function speelLied(noten, bassen, klaar) {
+    noten = noten || LIED; bassen = bassen || BAS;
+    if (!ctx) { if (klaar) klaar(); return; }
     stopLied(true);
     muziekGain = ctx.createGain(); muziekGain.gain.value = 1; muziekGain.connect(master);
     var t = ctx.currentTime + 0.1, start = t;
-    LIED.forEach(function (n) { speeldoosNoot(FREQ[n[0]], t, 0.13, Math.max(0.7, n[1] * TEL * 2), muziekGain); t += n[1] * TEL; });
-    BAS.forEach(function (b, i) { speeldoosNoot(FREQ[b], start + (1 + i * 3) * TEL, 0.07, 1.4, muziekGain); });
+    noten.forEach(function (n) { speeldoosNoot(FREQ[n[0]], t, 0.13, Math.max(0.7, n[1] * TEL * 2), muziekGain); t += n[1] * TEL; });
+    bassen.forEach(function (b, i) { speeldoosNoot(FREQ[b], start + (1 + i * 3) * TEL, 0.07, 1.4, muziekGain); });
     var knop = $('muziek');
     knop.classList.remove('uit'); knop.classList.add('speelt'); knop.setAttribute('aria-label', 'Muziek uitzetten');
     clearTimeout(muziekEinde);
-    muziekEinde = setTimeout(function () { stopLied(true); }, (t - ctx.currentTime + 1) * 1000);
+    var ms = (t - ctx.currentTime) * 1000;
+    muziekEinde = setTimeout(function () {
+      if (klaar) { muziekGain = null; knop.classList.remove('speelt'); knop.classList.add('uit'); klaar(); }
+      else stopLied(true);
+    }, klaar ? ms + 300 : ms + 1000);
   }
   function stopLied(stil) {
     if (muziekGain) {
@@ -733,7 +740,7 @@
   }
   $('muziek').addEventListener('click', function () {
     if (!ctx) startAudio();
-    if (muziekGain) stopLied(); else speelLied();
+    if (muziekGain) stopLied(); else speelLied(LIED, BAS);
   });
 
   function tril(p) { if (navigator.vibrate) navigator.vibrate(p); }
@@ -804,12 +811,20 @@
     toon($('onthulling'));
     stopSneeuw();
     $('muziek').hidden = false;
+    $('muziek').classList.add('uit');
     setTimeout(function () { $('onthulling-titel').focus({ preventScroll: true }); }, 1200);
   }
 
   $('open').addEventListener('click', function () {
     startAudio();
-    this.disabled = true;
+    var knop = this;
+    knop.disabled = true;
+    knop.textContent = '♪ Even luisteren…';
+    // Eerst het kerstliedje (één couplet), daarna pas aftellen
+    speelLied(COUPLET, BAS.slice(0, 8), startAftellen);
+  });
+
+  function startAftellen() {
     verberg($('teaser'));
     toon($('aftellen'));
     aftellen(function () {
@@ -826,10 +841,9 @@
       document.body.classList.add('schud');
       confetti();
       setTimeout(function () { document.body.classList.remove('schud'); }, 600);
-      setTimeout(speelLied, 1800);
       setTimeout(naarOnthulling, 4200);
     });
-  });
+  }
 
   // Om zelf te testen: index.html#direct slaat het aftellen over
   if (location.hash === '#direct') { verberg($('teaser')); toon($('onthulling')); stopSneeuw(); $('muziek').hidden = false; $('muziek').classList.add('uit'); }
