@@ -15,7 +15,6 @@ Hotel Villa Favorita (tik op "Bekijk")
 
 Arzak (tik op "Bekijk")
   arzak-restaurant.jpg   het restaurant
-  arzak-menu.jpg         het menu
   arzak-gerecht-1.jpg    gerechten
   arzak-gerecht-2.jpg
   arzak-gerecht-3.jpg    (dessert)
