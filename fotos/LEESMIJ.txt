@@ -11,6 +11,7 @@ Hotel Villa Favorita (tik op "Bekijk")
   hotel-buiten.jpg       het hotel van buiten
   hotel-kamer.jpg        de kamer
   hotel-uitzicht.jpg     uitzicht / de baai
+  hotel-lounge.jpg       de lounge
 
 Arzak (tik op "Bekijk")
   arzak-restaurant.jpg   het restaurant
