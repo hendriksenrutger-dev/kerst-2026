@@ -410,7 +410,7 @@
   .mk-sier i:last-child { background: linear-gradient(90deg, var(--goud-licht), transparent); }
   .mk-intro, .mk-citaat, .mk-waarden span, .mk-puur { font-family: var(--serif); font-style: italic; color: var(--blauw-zacht); }
   .mk-intro { font-size: 1.18rem; line-height: 1.5; max-width: 22rem; margin: 0 auto; }
-  .mk-feiten { display: grid; grid-template-columns: repeat(3, 1fr); margin: 1.6rem 0 0; }
+  .mk-feiten { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; margin: 1.6rem 0 0; }
   .mk-feiten div + div { border-left: 1px solid var(--creme-donker); }
   .mk-feiten dt { font-size: 0.56rem; padding-left: 0.28em; }
   .mk-feiten dd { margin: 0.35rem 0 0; font-family: var(--serif); font-size: 1.25rem; color: var(--blauw); }
@@ -709,10 +709,9 @@
         <h2 class="mk-titel klein" tabindex="-1">Villa Favorita</h2>
         <p class="mk-onder">Hotel · Donostia</p>
         <div class="mk-sier" aria-hidden="true"><i></i><span>✦</span><i></i></div>
-        <p class="mk-intro">Een statige villa aan de boulevard van La Concha. Wakker worden met de zee voor de deur.</p>
+        <p class="mk-intro">Een statige villa aan de boulevard van La Concha, met uitzicht over de baai. Wakker worden met de zee voor de deur, en dan aan het ontbijt.</p>
         <dl class="mk-feiten">
           <div><dt>Nachten</dt><dd>twee</dd></div>
-          <div><dt>Ontbijt</dt><dd>inbegrepen</dd></div>
           <div><dt>Oude stad</dt><dd>dichtbij</dd></div>
         </dl>
         <div class="mk-sier" aria-hidden="true"><i></i><span>✦</span><i></i></div>
