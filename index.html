@@ -396,19 +396,33 @@
   .tips strong { display: block; font-family: var(--serif); font-size: 1.15rem; font-weight: 600; color: var(--blauw); }
   .tips div { font-size: 0.9rem; color: var(--blauw-zacht); }
   .sub-titel { font-size: 2.1rem; margin-top: 2.5rem; }
-  .keuken { margin-top: 2.6rem; }
-  .keuken .sier { color: var(--goud); letter-spacing: 0.6em; font-size: 0.7rem; }
-  .keuken .citaat { font-family: var(--serif); font-style: italic; font-size: 1.3rem; line-height: 1.45; color: var(--blauw); margin: 0.9rem auto 0; max-width: 30ch; }
-  .waarden { list-style: none; counter-reset: w; text-align: left; margin: 1.8rem 0 0; border-top: 1px solid var(--goud-licht); }
-  .waarden li { counter-increment: w; display: grid; grid-template-columns: 2.4rem 1fr; padding: 0.9rem 0.2rem; border-bottom: 1px solid var(--creme-donker); }
-  .waarden li::before { content: counter(w, upper-roman); font-family: var(--serif); font-size: 1.05rem; color: var(--goud); line-height: 1.5; }
-  .waarden strong { display: block; font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--blauw); line-height: 1.9; }
-  .waarden span { display: block; font-size: 0.92rem; color: var(--blauw-zacht); line-height: 1.5; }
-  .waarden li:last-child { border-bottom-color: var(--goud-licht); }
-  .keuken .puur { font-family: var(--serif); font-size: 1.15rem; color: var(--blauw-zacht); margin-top: 1.6rem; }
-  .keuken .motto { margin: 1.8rem auto 0; padding: 1.4rem 1rem; max-width: 22rem; border: 1px solid var(--goud); outline: 1px solid var(--goud); outline-offset: 4px; }
-  .keuken .motto small { display: block; font-size: 0.66rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--goud); }
-  .keuken .motto p { font-family: var(--serif); font-size: 1.55rem; line-height: 1.3; color: var(--blauw); margin-top: 0.5rem; }
+  /* Arzak als menukaart */
+  .menukaart { position: relative; margin-top: 1.6rem; padding: 2.4rem 1.6rem 2.2rem; background: #fffaf1;
+    border: 1px solid var(--goud-licht); outline: 1px solid rgba(217, 189, 140, 0.55); outline-offset: -7px; border-radius: 3px;
+    box-shadow: 0 10px 30px rgba(28, 43, 74, 0.07); }
+  .mk-boven, .mk-kop, .mk-feiten dt, .mk-waarden strong, .mk-handtekening, .mk-onder {
+    font-family: var(--sans, inherit); text-transform: uppercase; letter-spacing: 0.28em; color: var(--goud); font-weight: 500; }
+  .mk-boven { font-size: 0.68rem; padding-left: 0.28em; }
+  .mk-titel { font-size: clamp(3rem, 15vw, 3.8rem); font-weight: 500; letter-spacing: 0.04em; margin-top: 0.3rem; line-height: 1; }
+  .mk-onder { font-size: 0.6rem; margin-top: 0.7rem; color: var(--blauw-zacht); padding-left: 0.28em; }
+  .mk-sier { display: flex; align-items: center; justify-content: center; gap: 0.8rem; margin: 1.6rem auto; color: var(--goud); font-size: 0.6rem; max-width: 12rem; }
+  .mk-sier i { flex: 1; height: 1px; background: linear-gradient(90deg, transparent, var(--goud-licht)); }
+  .mk-sier i:last-child { background: linear-gradient(90deg, var(--goud-licht), transparent); }
+  .mk-intro, .mk-citaat, .mk-waarden span, .mk-puur { font-family: var(--serif); font-style: italic; color: var(--blauw-zacht); }
+  .mk-intro { font-size: 1.18rem; line-height: 1.5; max-width: 22rem; margin: 0 auto; }
+  .mk-feiten { display: grid; grid-template-columns: repeat(3, 1fr); margin: 1.6rem 0 0; }
+  .mk-feiten div + div { border-left: 1px solid var(--creme-donker); }
+  .mk-feiten dt { font-size: 0.56rem; padding-left: 0.28em; }
+  .mk-feiten dd { margin: 0.35rem 0 0; font-family: var(--serif); font-size: 1.25rem; color: var(--blauw); }
+  .mk-feiten .sterren { color: var(--goud); letter-spacing: 0.12em; font-size: 1.05rem; line-height: 1.6rem; }
+  .mk-kop { font-size: 0.66rem; padding-left: 0.28em; }
+  .mk-citaat { font-size: 1.3rem; line-height: 1.45; color: var(--blauw); margin: 0.9rem auto 0; max-width: 21rem; }
+  .mk-waarden { list-style: none; margin: 2rem 0 0; padding: 0; display: grid; gap: 1.45rem; }
+  .mk-waarden strong { display: block; font-size: 0.62rem; color: var(--blauw); padding-left: 0.28em; }
+  .mk-waarden span { display: block; font-size: 1.08rem; line-height: 1.4; margin: 0.3rem auto 0; max-width: 18rem; }
+  .mk-puur { font-size: 1.15rem; line-height: 1.5; }
+  .mk-motto { font-family: var(--serif); font-size: 1.65rem; line-height: 1.3; color: var(--blauw); margin-top: 1.3rem; }
+  .mk-handtekening { font-size: 0.56rem; margin-top: 1.4rem; padding-left: 0.28em; }
   .pagina-tekst.klein { font-size: 1.05rem; margin-top: 1rem; }
 
   /* Foto op volledig scherm */
@@ -642,28 +656,32 @@
     <div class="pagina-inhoud">
       <div class="galerij" id="galerij-arzak" data-blad="arzak"></div>
       <div class="stippen" id="stippen-arzak"></div>
-      <p class="wanneer">Za 20 maart · 20:45</p>
-      <h2 class="pagina-titel" tabindex="-1">Diner bij Arzak</h2>
-      <p class="pagina-tekst">Een van de beroemdste restaurants van Spanje, met drie Michelinsterren. Vader Juan Mari en dochter Elena Arzak koken hier Baskische keuken op z’n avontuurlijkst.</p>
-      <div class="chips"><span>Tafel voor twee</span><span>20:45</span><span>Drie Michelinsterren</span></div>
-
-      <div class="keuken">
-        <h3 class="sub-titel" style="margin-top:0">De keuken</h3>
-        <p class="sier" aria-hidden="true">✦ ✦ ✦</p>
-        <p class="citaat">De kookstijl van Arzak draagt zijn persoonlijkheid. Diep geworteld in de traditie, vol creativiteit en altijd op zoek naar vernieuwing.</p>
-        <ol class="waarden">
-          <li><div><strong>Een eigen handschrift</strong><span>Elk gerecht in het restaurant draagt het stempel van Arzak.</span></div></li>
-          <li><div><strong>Keuken van de markt</strong><span>Verse ingrediënten hebben het voor het zeggen.</span></div></li>
-          <li><div><strong>Baskische ziel</strong><span>Baskisch zijn is veel meer dan een geboorteplaats: het is een verantwoordelijkheid.</span></div></li>
-          <li><div><strong>Creativiteit</strong><span>Elke dag hard werken. Maar elke dag iets anders.</span></div></li>
-          <li><div><strong>Avant-garde</strong><span>Niemand heeft het eerder zo gedaan, en dat maakt het zo spannend.</span></div></li>
-          <li><div><strong>Altijd in beweging</strong><span>Geen dag is hetzelfde.</span></div></li>
-        </ol>
-        <p class="puur"><em>Puur</em> in de ingrediënten. <em>Intens</em> in de bereiding.</p>
-        <div class="motto">
-          <small>Restaurant Arzak · Huis Arzak</small>
-          <p>Een plek om te eten.<br>Om te ontdekken.<br>Om te beleven.</p>
-        </div>
+      <div class="menukaart">
+        <p class="mk-boven">Za 20 maart · 20:45</p>
+        <h2 class="mk-titel" tabindex="-1">Arzak</h2>
+        <p class="mk-onder">Donostia · sinds 1897</p>
+        <div class="mk-sier" aria-hidden="true"><i></i><span>✦</span><i></i></div>
+        <p class="mk-intro">Een van de beroemdste restaurants van Spanje. Vader Juan Mari en dochter Elena Arzak koken hier Baskische keuken op z’n avontuurlijkst.</p>
+        <dl class="mk-feiten">
+          <div><dt>Tafel</dt><dd>voor twee</dd></div>
+          <div><dt>Aanvang</dt><dd>20:45</dd></div>
+          <div><dt>Michelin</dt><dd class="sterren" aria-label="drie sterren">★★★</dd></div>
+        </dl>
+        <div class="mk-sier" aria-hidden="true"><i></i><span>✦</span><i></i></div>
+        <p class="mk-kop">De keuken</p>
+        <p class="mk-citaat">“De kookstijl van Arzak draagt zijn persoonlijkheid. Diep geworteld in de traditie, vol creativiteit en altijd op zoek naar vernieuwing.”</p>
+        <ul class="mk-waarden">
+          <li><strong>Een eigen handschrift</strong><span>Elk gerecht draagt het stempel van Arzak.</span></li>
+          <li><strong>Keuken van de markt</strong><span>Verse ingrediënten hebben het voor het zeggen.</span></li>
+          <li><strong>Baskische ziel</strong><span>Baskisch zijn is meer dan een geboorteplaats: het is een verantwoordelijkheid.</span></li>
+          <li><strong>Creativiteit</strong><span>Elke dag hard werken. Maar elke dag iets anders.</span></li>
+          <li><strong>Avant-garde</strong><span>Niemand deed het eerder zo, en dat maakt het spannend.</span></li>
+          <li><strong>Altijd in beweging</strong><span>Geen dag is hetzelfde.</span></li>
+        </ul>
+        <div class="mk-sier" aria-hidden="true"><i></i><span>✦</span><i></i></div>
+        <p class="mk-puur">Puur in de ingrediënten.<br>Intens in de bereiding.</p>
+        <p class="mk-motto">Een plek om te eten.<br>Om te ontdekken.<br>Om te beleven.</p>
+        <p class="mk-handtekening">Restaurant Arzak · Huis Arzak</p>
       </div>
       <a class="kaartlink" href="https://www.google.com/maps/search/?api=1&amp;query=Arzak+San+Sebasti%C3%A1n" target="_blank" rel="noopener">Bekijk op de kaart →</a><br>
       <button type="button" class="verder" data-naar="reis"><span aria-hidden="true" style="animation:none">‹</span> Terug naar onze reis</button>
