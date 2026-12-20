@@ -323,6 +323,10 @@
     padding: 0 1.5rem max(2.75rem, env(safe-area-inset-bottom));
   }
 
+  .ongi { font-size: 0.78rem; letter-spacing: 0.38em; text-transform: uppercase; color: var(--goud); padding-left: 0.38em; margin-bottom: 0.35rem; }
+  .nog-dagen { font-family: var(--serif); font-style: italic; font-size: 1.15rem; color: var(--blauw-zacht); margin-top: 0.6rem; }
+  .nog-dagen b { font-style: normal; font-weight: 600; font-size: 1.6rem; color: var(--goud); }
+
   .verder {
     margin-top: 1.75rem;
     display: inline-flex; align-items: center; gap: 0.55rem;
@@ -532,8 +536,10 @@
       <figure class="foto" data-src="fotos/san-sebastian.jpg" data-leeg="La Concha" data-icoon="🌊"></figure>
     </div>
     <div class="held-tekst">
+      <p class="ongi">Ongi etorri</p>
       <h2 class="bestemming" id="onthulling-titel" tabindex="-1">San Sebastián</h2>
       <p class="data">19 t/m 21 maart 2027</p>
+      <p class="nog-dagen" id="nog-dagen" hidden></p>
       <button type="button" class="verder" data-naar="reis">Ontdek <span aria-hidden="true">→</span></button>
     </div>
   </section>
@@ -971,6 +977,19 @@
   }
 
   /* ===== Verloop: teaser → aftellen → knal → welkom → onthulling ===== */
+  /* Aftellen tot vertrek (vr 19 maart 2027), op kalenderdagen */
+  (function nogDagen() {
+    var nu = new Date(), vandaag = Date.UTC(nu.getFullYear(), nu.getMonth(), nu.getDate());
+    var dagen = Math.round((Date.UTC(2027, 2, 19) - vandaag) / 864e5), el = $('nog-dagen'), t = '';
+    if (dagen > 1) t = 'Nog <b>' + dagen + '</b> dagen';
+    else if (dagen === 1) t = 'Morgen vertrekken we!';
+    else if (dagen === 0) t = 'Vandaag vertrekken we!';
+    else if (dagen >= -2) t = 'We zijn er! ♥';
+    if (t) { el.innerHTML = t; el.hidden = false; }
+    var middernacht = new Date(nu.getFullYear(), nu.getMonth(), nu.getDate() + 1) - nu;
+    setTimeout(nogDagen, middernacht + 1000);
+  })();
+
   /* Raadfoto's: één voor één, met bij de derde de vraag */
   var RAAD = [
     ['fotos/raad-strand.jpg'],
