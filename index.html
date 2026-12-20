@@ -562,6 +562,8 @@
   <!-- San Sebastián: de stad en de pintxos -->
   <section class="stap-pagina" data-id="stad" aria-label="San Sebastián en pintxos" aria-hidden="true">
     <div class="pagina-inhoud">
+      <div class="galerij" id="galerij-stad" data-blad="stad"></div>
+      <div class="stippen" id="stippen-stad"></div>
       <p class="wanneer">Donostia, Baskenland</p>
       <h2 class="pagina-titel" tabindex="-1">San Sebastián</h2>
       <p class="pagina-tekst">Een stad aan zee, ingeklemd tussen groene heuvels, rond een baai in de vorm van een schelp. Met in het midden het eilandje Santa Clara.</p>
@@ -622,6 +624,13 @@
   /* ===== Inhoud van de detailbladen =====
      Zet de foto's in de map "fotos" naast dit bestand, met precies deze namen. */
   var BLADEN = {
+    stad: {
+      fotos: [
+        ['fotos/stad-baai.jpg', 'De baai bij avond', '🌙'],
+        ['fotos/stad-boulevard.jpg', 'Het stadhuis aan La Concha', '🏛️'],
+        ['fotos/stad-strand.jpg', 'Het strand van La Concha', '🏖️']
+      ]
+    },
     hotel: {
       wanneer: 'Vr 19 – zo 21 maart',
       titel: 'Hotel Villa Favorita',
@@ -943,7 +952,7 @@
   });
   $('terug').addEventListener('click', function () { gaNaar(vorigeVan[huidig]); });
 
-  /* Fotogalerijen (Arzak, hotel): pas opbouwen als je er komt, ontbrekende foto's overslaan */
+  /* Fotogalerijen (stad, Arzak, hotel): pas opbouwen als je er komt, ontbrekende foto's overslaan */
   function bouwGalerij(galerij) {
     if (galerij.dataset.klaar) return;
     galerij.dataset.klaar = '1';
