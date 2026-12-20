@@ -4,74 +4,54 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Scan mij</title>
+<title>Voor Sandra – QR</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
 <style>
   /*
-    Printbare A5-kaart met een QR-code naar de verrassingspagina.
+    Printbare A5-kaart (zwart-wit) met een QR-code naar de verrassingspagina.
     De link wordt automatisch afgeleid van waar dit bestand staat
     (index.html in dezelfde map). Een andere link? Gebruik qr.html?url=https://...
   */
   @page { size: A5 portrait; margin: 0; }
-  :root {
-    --creme: #f6f0e4;
-    --blauw: #1c2b4a;
-    --goud: #b08d57;
-    --serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
-  }
+  :root { --serif: "Cormorant Garamond", Georgia, "Times New Roman", serif; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  html, body {
-    background: #d9d4ca;
-    color: var(--blauw);
-    font-family: var(--serif);
-    -webkit-print-color-adjust: exact;
-    print-color-adjust: exact;
-  }
+  html, body { background: #e6e6e6; color: #000; font-family: var(--serif); }
   .pagina {
-    width: 148mm;
-    height: 210mm;
+    width: 148mm; height: 210mm;
     margin: 10mm auto;
-    background: var(--creme);
+    background: #fff;
     box-shadow: 0 4px 24px rgba(0, 0, 0, 0.15);
-    padding: 14mm;
+    padding: 13mm;
     display: flex;
   }
   .lijst {
     flex: 1;
-    border: 0.3mm solid var(--goud);
-    outline: 0.3mm solid var(--goud);
-    outline-offset: 1.6mm;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
+    border: 0.35mm solid #000;
+    outline: 0.2mm solid #000;
+    outline-offset: 1.8mm;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
     text-align: center;
-    gap: 9mm;
+    position: relative;
   }
-  .ornament { color: var(--goud); font-size: 11pt; letter-spacing: 0.6em; padding-left: 0.6em; }
-  h1 { font-size: 40pt; font-weight: 600; line-height: 1; }
-  #qr {
-    width: 78mm;
-    height: 78mm;
-    background: #fff;
-    padding: 3mm;
-    border-radius: 2mm;
-  }
+  .hoek { position: absolute; width: 9mm; height: 9mm; }
+  .hoek.lb { top: 3mm; left: 3mm; } .hoek.rb { top: 3mm; right: 3mm; transform: scaleX(-1); }
+  .hoek.lo { bottom: 3mm; left: 3mm; transform: scaleY(-1); } .hoek.ro { bottom: 3mm; right: 3mm; transform: scale(-1, -1); }
+  .ornament { font-size: 10pt; letter-spacing: 0.7em; padding-left: 0.7em; }
+  h1 { font-size: 34pt; font-weight: 600; line-height: 1; margin-top: 5mm; }
+  .streep { width: 14mm; height: 0.3mm; background: #000; margin: 7mm auto 8mm; }
+  #qr { width: 74mm; height: 74mm; }
   #qr svg { display: block; width: 100%; height: 100%; }
-  .voor { font-style: italic; font-size: 16pt; font-weight: 500; }
+  .onder { font-style: italic; font-size: 15pt; font-weight: 500; margin-top: 8mm; }
   .tip {
-    width: 148mm;
-    margin: 0 auto 10mm;
+    width: 148mm; margin: 0 auto 10mm;
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
-    font-size: 13px;
-    color: #444;
-    line-height: 1.5;
+    font-size: 13px; color: #444; line-height: 1.5;
   }
-  .tip code { word-break: break-all; background: #eee; padding: 0 3px; }
+  .tip code { word-break: break-all; background: #f3f3f3; padding: 0 3px; }
   @media print {
-    html, body { background: var(--creme); }
+    html, body { background: #fff; }
     .pagina { margin: 0; box-shadow: none; }
     .tip { display: none; }
   }
@@ -80,14 +60,19 @@
 <body>
   <div class="pagina">
     <div class="lijst">
+      <svg class="hoek lb" viewBox="0 0 30 30" aria-hidden="true"><path d="M2 28 V8 Q2 2 8 2 H28" fill="none" stroke="#000" stroke-width="1"/><circle cx="8" cy="8" r="1.6"/></svg>
+      <svg class="hoek rb" viewBox="0 0 30 30" aria-hidden="true"><path d="M2 28 V8 Q2 2 8 2 H28" fill="none" stroke="#000" stroke-width="1"/><circle cx="8" cy="8" r="1.6"/></svg>
+      <svg class="hoek lo" viewBox="0 0 30 30" aria-hidden="true"><path d="M2 28 V8 Q2 2 8 2 H28" fill="none" stroke="#000" stroke-width="1"/><circle cx="8" cy="8" r="1.6"/></svg>
+      <svg class="hoek ro" viewBox="0 0 30 30" aria-hidden="true"><path d="M2 28 V8 Q2 2 8 2 H28" fill="none" stroke="#000" stroke-width="1"/><circle cx="8" cy="8" r="1.6"/></svg>
       <p class="ornament" aria-hidden="true">✦ ✦ ✦</p>
+      <h1>Voor Sandra</h1>
+      <div class="streep" aria-hidden="true"></div>
       <div id="qr" role="img" aria-label="QR-code"></div>
-      <h1>Scan mij</h1>
-      <p class="voor">voor Sandra</p>
+      <p class="onder">Fijne kerst</p>
     </div>
   </div>
   <p class="tip">QR-code verwijst naar: <code id="doel"></code><br>
-  Print op A5 (of A4 met “Aanpassen aan pagina” uit, schaal 100%) en zet achtergrondafbeeldingen aan voor de crèmekleur. Scan de code even met je eigen telefoon voordat je hem inpakt.</p>
+  Print op A5 (of A4 met “Aanpassen aan pagina” uit, schaal 100%). Zwart-wit is prima. Scan de geprinte kaart even met je eigen telefoon voordat je hem inpakt.</p>
 
 <script>
 /* Compacte QR-code-encoder (bytemodus, foutcorrectie niveau M, versie 1–10).
@@ -287,14 +272,27 @@ var QR = (function () {
     return mod;
   }
 
+  /* Mooie weergave: ronde puntjes, afgeronde hoekvierkanten, alleen zwart */
   function toSVG(mod, quiet) {
-    quiet = quiet == null ? 4 : quiet;
-    var n = mod.length + quiet * 2, d = '';
-    mod.forEach(function (row, y) {
-      row.forEach(function (on, x) { if (on) d += 'M' + (x + quiet) + ',' + (y + quiet) + 'h1v1h-1z'; });
+    quiet = quiet == null ? 2 : quiet;
+    var n = mod.length, tot = n + quiet * 2, d = '', zwart = '#000';
+    function inFinder(x, y) {
+      return (x < 7 && y < 7) || (x >= n - 7 && y < 7) || (x < 7 && y >= n - 7);
+    }
+    for (var y = 0; y < n; y++) for (var x = 0; x < n; x++) {
+      if (mod[y][x] && !inFinder(x, y)) {
+        var cx = x + quiet + 0.5, cy = y + quiet + 0.5, r = 0.45;
+        d += 'M' + (cx - r) + ',' + cy + 'a' + r + ',' + r + ' 0 1,0 ' + (2 * r) + ',0a' + r + ',' + r + ' 0 1,0 ' + (-2 * r) + ',0';
+      }
+    }
+    var hoeken = '';
+    [[0, 0], [n - 7, 0], [0, n - 7]].forEach(function (p) {
+      var x = p[0] + quiet, y = p[1] + quiet;
+      hoeken += '<rect x="' + (x + 0.5) + '" y="' + (y + 0.5) + '" width="6" height="6" rx="1.6" fill="none" stroke="' + zwart + '" stroke-width="1"/>' +
+                '<rect x="' + (x + 2) + '" y="' + (y + 2) + '" width="3" height="3" rx="0.8" fill="' + zwart + '"/>';
     });
-    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + n + ' ' + n +
-      '" shape-rendering="crispEdges"><rect width="100%" height="100%" fill="#fff"/><path d="' + d + '" fill="#1c2b4a"/></svg>';
+    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + tot + ' ' + tot + '"><rect width="100%" height="100%" fill="#fff"/>' +
+      '<path d="' + d + '" fill="' + zwart + '"/>' + hoeken + '</svg>';
   }
 
   return { encode: encode, toSVG: toSVG };
