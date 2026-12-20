@@ -360,6 +360,19 @@
   .tips strong { display: block; font-family: var(--serif); font-size: 1.15rem; font-weight: 600; color: var(--blauw); }
   .tips div { font-size: 0.9rem; color: var(--blauw-zacht); }
   .sub-titel { font-size: 2.1rem; margin-top: 2.5rem; }
+  .keuken { margin-top: 2.6rem; }
+  .keuken .sier { color: var(--goud); letter-spacing: 0.6em; font-size: 0.7rem; }
+  .keuken .citaat { font-family: var(--serif); font-style: italic; font-size: 1.3rem; line-height: 1.45; color: var(--blauw); margin: 0.9rem auto 0; max-width: 30ch; }
+  .waarden { list-style: none; counter-reset: w; text-align: left; margin: 1.8rem 0 0; border-top: 1px solid var(--goud-licht); }
+  .waarden li { counter-increment: w; display: grid; grid-template-columns: 2.4rem 1fr; padding: 0.9rem 0.2rem; border-bottom: 1px solid var(--creme-donker); }
+  .waarden li::before { content: counter(w, upper-roman); font-family: var(--serif); font-size: 1.05rem; color: var(--goud); line-height: 1.5; }
+  .waarden strong { display: block; font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--blauw); line-height: 1.9; }
+  .waarden span { display: block; font-size: 0.92rem; color: var(--blauw-zacht); line-height: 1.5; }
+  .waarden li:last-child { border-bottom-color: var(--goud-licht); }
+  .keuken .puur { font-family: var(--serif); font-size: 1.15rem; color: var(--blauw-zacht); margin-top: 1.6rem; }
+  .keuken .motto { margin: 1.8rem auto 0; padding: 1.4rem 1rem; max-width: 22rem; border: 1px solid var(--goud); outline: 1px solid var(--goud); outline-offset: 4px; }
+  .keuken .motto small { display: block; font-size: 0.66rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--goud); }
+  .keuken .motto p { font-family: var(--serif); font-size: 1.55rem; line-height: 1.3; color: var(--blauw); margin-top: 0.5rem; }
   .pagina-tekst.klein { font-size: 1.05rem; margin-top: 1rem; }
 
   /* Foto op volledig scherm */
@@ -595,6 +608,25 @@
       <h2 class="pagina-titel" tabindex="-1">Diner bij Arzak</h2>
       <p class="pagina-tekst">Een van de beroemdste restaurants van Spanje, met drie Michelinsterren. Vader Juan Mari en dochter Elena Arzak koken hier Baskische keuken op z’n avontuurlijkst.</p>
       <div class="chips"><span>Tafel voor twee</span><span>20:45</span><span>Drie Michelinsterren</span></div>
+
+      <div class="keuken">
+        <h3 class="sub-titel" style="margin-top:0">De keuken</h3>
+        <p class="sier" aria-hidden="true">✦ ✦ ✦</p>
+        <p class="citaat">De kookstijl van Arzak draagt zijn persoonlijkheid. Diep geworteld in de traditie, vol creativiteit en altijd op zoek naar vernieuwing.</p>
+        <ol class="waarden">
+          <li><div><strong>Een eigen handschrift</strong><span>Elk gerecht in het restaurant draagt het stempel van Arzak.</span></div></li>
+          <li><div><strong>Keuken van de markt</strong><span>Verse ingrediënten hebben het voor het zeggen.</span></div></li>
+          <li><div><strong>Baskische ziel</strong><span>Baskisch zijn is veel meer dan een geboorteplaats: het is een verantwoordelijkheid.</span></div></li>
+          <li><div><strong>Creativiteit</strong><span>Elke dag hard werken. Maar elke dag iets anders.</span></div></li>
+          <li><div><strong>Avant-garde</strong><span>Niemand heeft het eerder zo gedaan, en dat maakt het zo spannend.</span></div></li>
+          <li><div><strong>Altijd in beweging</strong><span>Geen dag is hetzelfde.</span></div></li>
+        </ol>
+        <p class="puur"><em>Puur</em> in de ingrediënten. <em>Intens</em> in de bereiding.</p>
+        <div class="motto">
+          <small>Restaurant Arzak · Huis Arzak</small>
+          <p>Een plek om te eten.<br>Om te ontdekken.<br>Om te beleven.</p>
+        </div>
+      </div>
       <a class="kaartlink" href="https://www.google.com/maps/search/?api=1&amp;query=Arzak+San+Sebasti%C3%A1n" target="_blank" rel="noopener">Bekijk op de kaart →</a><br>
       <button type="button" class="verder" data-naar="reis"><span aria-hidden="true" style="animation:none">‹</span> Terug naar onze reis</button>
     </div>
