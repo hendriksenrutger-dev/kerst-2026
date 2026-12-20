@@ -50,6 +50,18 @@
     font-size: 13px; color: #444; line-height: 1.5;
   }
   .tip code { word-break: break-all; background: #f3f3f3; padding: 0 3px; }
+  /* A6-formaat: qr.html?formaat=a6 */
+  .a6 .pagina { width: 105mm; height: 148mm; padding: 8mm; }
+  .a6 .tip { width: 105mm; }
+  .a6 .hoek { width: 6.5mm; height: 6.5mm; }
+  .a6 .hoek.lb { top: 2.2mm; left: 2.2mm; } .a6 .hoek.rb { top: 2.2mm; right: 2.2mm; }
+  .a6 .hoek.lo { bottom: 2.2mm; left: 2.2mm; } .a6 .hoek.ro { bottom: 2.2mm; right: 2.2mm; }
+  .a6 .lijst { outline-offset: 1.3mm; }
+  .a6 .ornament { font-size: 7.5pt; }
+  .a6 h1 { font-size: 24pt; margin-top: 3.5mm; }
+  .a6 .streep { width: 10mm; margin: 5mm auto 5.5mm; }
+  .a6 #qr { width: 54mm; height: 54mm; }
+  .a6 .onder { font-size: 11pt; margin-top: 5.5mm; }
   @media print {
     html, body { background: #fff; }
     .pagina { margin: 0; box-shadow: none; }
@@ -75,6 +87,11 @@
   Print op A5 (of A4 met “Aanpassen aan pagina” uit, schaal 100%). Zwart-wit is prima. Scan de geprinte kaart even met je eigen telefoon voordat je hem inpakt.</p>
 
 <script>
+  if ((new URLSearchParams(location.search).get('formaat') || '').toLowerCase() === 'a6') {
+    document.documentElement.classList.add('a6');
+    var st = document.querySelector('style');
+    st.textContent = st.textContent.replace('size: A5 portrait', 'size: 105mm 148mm');
+  }
 /* Compacte QR-code-encoder (bytemodus, foutcorrectie niveau M, versie 1–10).
    Gebaseerd op het algoritme uit ISO/IEC 18004; geen externe libraries. */
 var QR = (function () {
