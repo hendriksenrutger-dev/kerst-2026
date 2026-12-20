@@ -422,6 +422,9 @@
   .mk-waarden span { display: block; font-size: 1.08rem; line-height: 1.4; margin: 0.3rem auto 0; max-width: 18rem; }
   .mk-puur { font-size: 1.15rem; line-height: 1.5; }
   .mk-motto { font-family: var(--serif); font-style: italic; font-size: 1.32rem; line-height: 1.5; color: var(--blauw); margin-top: 1.1rem; }
+  .mk-titel.klein { font-size: clamp(2.5rem, 12vw, 3.1rem); }
+  .mk-strook { margin: 1.4rem -1.6rem 0; padding: 0 1.6rem; }
+  .kaartlink { font-size: 0.66rem; font-weight: 500; letter-spacing: 0.24em; text-transform: uppercase; color: var(--goud); border-bottom-color: var(--goud-licht); margin-top: 1.6rem; }
   .mk-handtekening { font-size: 0.56rem; margin-top: 1.4rem; padding-left: 0.28em; }
   .pagina-tekst.klein { font-size: 1.05rem; margin-top: 1rem; }
 
@@ -629,24 +632,32 @@
     <div class="pagina-inhoud">
       <div class="galerij" id="galerij-stad" data-blad="stad"></div>
       <div class="stippen" id="stippen-stad"></div>
-      <p class="wanneer">Donostia, Baskenland</p>
-      <h2 class="pagina-titel" tabindex="-1">San Sebastián</h2>
-      <p class="pagina-tekst">Een stad aan zee, ingeklemd tussen groene heuvels, rond een baai in de vorm van een schelp. Met in het midden het eilandje Santa Clara.</p>
-      <ul class="tips">
-        <li><span aria-hidden="true">🐚</span><div><strong>La Concha</strong>Over de boulevard langs het strand, van de oude stad tot aan het eind van de baai.</div></li>
-        <li><span aria-hidden="true">🚡</span><div><strong>Monte Igueldo</strong>Met het oude kabeltreintje naar boven, voor het mooiste uitzicht over de baai.</div></li>
-        <li><span aria-hidden="true">🌊</span><div><strong>Peine del Viento</strong>De beroemde ijzeren beelden van Chillida, waar de golven tegen de rotsen slaan.</div></li>
-        <li><span aria-hidden="true">🏘️</span><div><strong>Parte Vieja</strong>De oude stad: smalle straatjes vol bars, en ’s avonds het gezelligst.</div></li>
-      </ul>
-
-      <h3 class="sub-titel">Pintxos</h3>
-      <p class="pagina-tekst">Hier eet je van bar naar bar. De hapjes op een stokje staan al op de toog te wachten: je pakt wat je wilt, met een glas txakoli erbij.</p>
-      <div class="strook">
-      <figure class="foto" data-src="fotos/pintxos-1.jpg" data-leeg="Pintxos" data-icoon="🍢"></figure>
-      <figure class="foto" data-src="fotos/pintxos-2.jpg" data-leeg="Pintxos" data-icoon="🍤"></figure>
-      <figure class="foto" data-src="fotos/pintxos-3.jpg" data-leeg="Pintxos" data-icoon="🍷"></figure>
-    </div>
-      <p class="pagina-tekst klein">Tip: probeer een <em>Gilda</em>, de klassieker met ansjovis, olijf en pepertje op een prikker.</p>
+      <div class="menukaart">
+        <p class="mk-boven">Vr 19 – zo 21 maart</p>
+        <h2 class="mk-titel klein" tabindex="-1">San Sebastián</h2>
+        <p class="mk-onder">Donostia · Baskenland</p>
+        <div class="mk-sier" aria-hidden="true"><i></i><span>✦</span><i></i></div>
+        <p class="mk-intro">Een stad aan zee, ingeklemd tussen groene heuvels, rond een baai in de vorm van een schelp. Met in het midden het eilandje Santa Clara.</p>
+        <div class="mk-sier" aria-hidden="true"><i></i><span>✦</span><i></i></div>
+        <p class="mk-kop">Om te zien</p>
+        <ul class="mk-waarden">
+          <li><strong>La Concha</strong><span>Over de boulevard langs het strand, van de oude stad tot aan het eind van de baai.</span></li>
+          <li><strong>Monte Igueldo</strong><span>Met het oude kabeltreintje naar boven, voor het mooiste uitzicht over de baai.</span></li>
+          <li><strong>Peine del Viento</strong><span>De ijzeren beelden van Chillida, waar de golven tegen de rotsen slaan.</span></li>
+          <li><strong>Parte Vieja</strong><span>De oude stad: smalle straatjes vol bars, ’s avonds het gezelligst.</span></li>
+        </ul>
+        <div class="mk-sier" aria-hidden="true"><i></i><span>✦</span><i></i></div>
+        <p class="mk-kop">Pintxos</p>
+        <p class="mk-citaat">Hier eet je van bar naar bar. De hapjes op een stokje staan al op de toog te wachten, met een glas txakoli erbij.</p>
+        <div class="strook mk-strook">
+          <figure class="foto" data-src="fotos/pintxos-1.jpg" data-leeg="Pintxos" data-icoon="🍢"></figure>
+          <figure class="foto" data-src="fotos/pintxos-2.jpg" data-leeg="Pintxos" data-icoon="🍤"></figure>
+          <figure class="foto" data-src="fotos/pintxos-3.jpg" data-leeg="Pintxos" data-icoon="🍷"></figure>
+        </div>
+        <p class="mk-kop" style="margin-top:1.6rem">Tip</p>
+        <p class="mk-puur" style="margin-top:0.5rem">Probeer een Gilda: ansjovis, olijf en<br>een pepertje op een prikker.</p>
+      </div>
+      <a class="kaartlink" href="https://www.google.com/maps/search/?api=1&amp;query=Parte+Vieja+San+Sebasti%C3%A1n" target="_blank" rel="noopener">Bekijk op de kaart →</a><br>
       <button type="button" class="verder" data-naar="reis"><span aria-hidden="true" style="animation:none">‹</span> Terug naar onze reis</button>
     </div>
   </section>
@@ -693,10 +704,21 @@
     <div class="pagina-inhoud">
       <div class="galerij" id="galerij-hotel" data-blad="hotel"></div>
       <div class="stippen" id="stippen-hotel"></div>
-      <p class="wanneer">Vr 19 – zo 21 maart</p>
-      <h2 class="pagina-titel" tabindex="-1">Hotel Villa Favorita</h2>
-      <p class="pagina-tekst">Een statige villa aan de boulevard van La Concha, met uitzicht over de baai. Wakker worden met de zee voor de deur, en dan aan het ontbijt.</p>
-      <div class="chips"><span>2 nachten</span><span>Met ontbijt</span><span>Aan de baai</span></div>
+      <div class="menukaart">
+        <p class="mk-boven">Vr 19 – zo 21 maart</p>
+        <h2 class="mk-titel klein" tabindex="-1">Villa Favorita</h2>
+        <p class="mk-onder">Hotel · Paseo de La Concha</p>
+        <div class="mk-sier" aria-hidden="true"><i></i><span>✦</span><i></i></div>
+        <p class="mk-intro">Een statige villa aan de boulevard van La Concha, met uitzicht over de baai. Wakker worden met de zee voor de deur, en dan aan het ontbijt.</p>
+        <dl class="mk-feiten">
+          <div><dt>Nachten</dt><dd>twee</dd></div>
+          <div><dt>Ontbijt</dt><dd>inbegrepen</dd></div>
+          <div><dt>Ligging</dt><dd>aan zee</dd></div>
+        </dl>
+        <div class="mk-sier" aria-hidden="true"><i></i><span>✦</span><i></i></div>
+        <p class="mk-puur">Ontbijten met uitzicht op de baai.<br>’s Avonds over de boulevard naar de oude stad.</p>
+        <p class="mk-handtekening">Hotel Villa Favorita · Donostia</p>
+      </div>
       <a class="kaartlink" href="https://www.google.com/maps/search/?api=1&amp;query=Hotel+Villa+Favorita+San+Sebasti%C3%A1n" target="_blank" rel="noopener">Bekijk op de kaart →</a><br>
       <button type="button" class="verder" data-naar="reis"><span aria-hidden="true" style="animation:none">‹</span> Terug naar onze reis</button>
     </div>
