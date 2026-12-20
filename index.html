@@ -590,9 +590,9 @@
       <h3 class="sub-titel">Pintxos</h3>
       <p class="pagina-tekst">Hier eet je van bar naar bar. De hapjes op een stokje staan al op de toog te wachten: je pakt wat je wilt, met een glas txakoli erbij.</p>
       <div class="strook">
-      <figure class="foto" data-src="fotos/pintxos-1.jpg" data-leeg="Pintxos" data-icoon="🍢"><figcaption>Parte Vieja</figcaption></figure>
-      <figure class="foto" data-src="fotos/pintxos-2.jpg" data-leeg="Pintxos" data-icoon="🍤"><figcaption>Aan de bar</figcaption></figure>
-      <figure class="foto" data-src="fotos/pintxos-3.jpg" data-leeg="Pintxos" data-icoon="🍷"><figcaption>Proeven en kiezen</figcaption></figure>
+      <figure class="foto" data-src="fotos/pintxos-1.jpg" data-leeg="Pintxos" data-icoon="🍢"></figure>
+      <figure class="foto" data-src="fotos/pintxos-2.jpg" data-leeg="Pintxos" data-icoon="🍤"></figure>
+      <figure class="foto" data-src="fotos/pintxos-3.jpg" data-leeg="Pintxos" data-icoon="🍷"></figure>
     </div>
       <p class="pagina-tekst klein">Tip: probeer een <em>Gilda</em>, de klassieker met ansjovis, olijf en pepertje op een prikker.</p>
       <button type="button" class="verder" data-naar="reis"><span aria-hidden="true" style="animation:none">‹</span> Terug naar onze reis</button>
@@ -684,7 +684,7 @@
       kaart: 'https://www.google.com/maps/search/?api=1&query=Arzak+San+Sebasti%C3%A1n',
       fotos: [
         ['fotos/arzak-restaurant.jpg', 'Het restaurant', '🍽️'],
-        ['fotos/arzak-koks.jpg', 'Juan Mari en Elena Arzak', '👩‍🍳'],
+        ['fotos/arzak-koks.jpg', 'Juan Mari en Elena Arzak', '👩‍🍳', true],
         ['fotos/arzak-gerecht-1.jpg', 'Gerecht', '🦐'],
         ['fotos/arzak-gerecht-2.jpg', 'Kreeft', '🦞'],
         ['fotos/arzak-gerecht-3.jpg', 'Inktvis', '🦑'],
@@ -994,7 +994,7 @@
     fotos.forEach(function (f, i) {
       var fig = document.createElement('figure');
       fig.className = 'foto';
-      var cap = document.createElement('figcaption'); cap.textContent = f[1]; fig.appendChild(cap);
+      if (f[3]) { var cap = document.createElement('figcaption'); cap.textContent = f[1]; fig.appendChild(cap); }
       vulFoto(fig, f[0], f[1], f[2]);
       fig.addEventListener('click', function () {
         var img = fig.querySelector('img.geladen');
