@@ -398,17 +398,6 @@
   @keyframes zwaai { 0%, 100% { transform: rotate(-5deg); } 50% { transform: rotate(5deg); } }
   .hulst { display: block; margin: 0 auto 1rem; }
 
-  /* Spotify: onzichtbare speler die de pagina zelf aanstuurt, plus een klein ♪-knopje */
-  #spotify-houder { position: fixed; left: 0; bottom: 0; width: 300px; height: 80px; opacity: 0.01; pointer-events: none; z-index: -1; overflow: hidden; }
-  .muziek-knop {
-    position: fixed; right: 1rem; bottom: max(1rem, env(safe-area-inset-bottom)); z-index: 25;
-    width: 2.6rem; height: 2.6rem; border-radius: 50%;
-    background: rgba(28, 43, 74, 0.85); color: var(--creme); font-size: 1.1rem;
-    box-shadow: 0 4px 14px rgba(28, 43, 74, 0.25);
-    display: grid; place-items: center; transition: opacity 0.3s;
-  }
-  .muziek-knop[hidden] { display: none; }
-  .muziek-knop.uit { opacity: 0.45; }
 
   @media (prefers-reduced-motion: reduce) {
     .kerstbal { animation: none !important; }
@@ -432,8 +421,6 @@
   </defs>
 </svg>
 <canvas id="sneeuw" aria-hidden="true"></canvas>
-<div id="spotify-houder" aria-hidden="true"><div id="spotify"></div></div>
-<button type="button" class="muziek-knop uit" id="muziek" hidden aria-label="Muziek afspelen">♪</button>
 
 <!-- 1. Teaser -->
 <section id="teaser" class="scherm" aria-labelledby="teaser-titel">
@@ -835,32 +822,6 @@
     // 3. Feestelijk klokkenspel erachteraan
     [1046.5, 1318.5, 1568, 2093].forEach(function (fr, k) { piep(fr, 1.6, 0.16, 'sine', 0.35 + k * 0.11); });
   }
-  /* ===== Spotify-nummer (via de officiële Spotify iFrame API) =====
-     Speelt vanaf de tik op "Tik om te openen". Zonder ingelogd Spotify-account in
-     de browser speelt Spotify een fragment van 30 seconden. */
-  var SPOTIFY_URI = 'spotify:track:25AtvmC59O7YhigsrxOme6';
-  var spotify = null;
-  window.onSpotifyIframeApiReady = function (api) {
-    api.createController($('spotify'), { uri: SPOTIFY_URI, width: 300, height: 80 }, function (c) {
-      spotify = c;
-      c.addListener('playback_update', function (e) {
-        var speelt = !e.data.isPaused;
-        $('muziek').classList.toggle('uit', !speelt);
-        $('muziek').setAttribute('aria-label', speelt ? 'Muziek pauzeren' : 'Muziek afspelen');
-      });
-    });
-  };
-  (function () {
-    var sc = document.createElement('script');
-    sc.src = 'https://open.spotify.com/embed/iframe-api/v1';
-    sc.async = true;
-    document.head.appendChild(sc);
-  })();
-  function speelSpotify() {
-    if (!spotify) return;
-    try { if (typeof spotify.play === 'function') spotify.play(); else spotify.togglePlay(); } catch (e) {}
-  }
-  $('muziek').addEventListener('click', function () { if (spotify) spotify.togglePlay(); });
 
   function tril(p) { if (navigator.vibrate) navigator.vibrate(p); }
 
@@ -976,13 +937,11 @@
     verberg($('welkom'));
     toon($('onthulling'));
     stopSneeuw();
-    if (spotify) $('muziek').hidden = false;
     gaNaar('start');
   }
 
   $('open').addEventListener('click', function () {
     startAudio();
-    speelSpotify();
     // Volledig scherm (werkt op Android/Chrome; iPhone negeert dit gewoon)
     var el = document.documentElement, vol = el.requestFullscreen || el.webkitRequestFullscreen;
     if (vol) { try { var r = vol.call(el, { navigationUI: 'hide' }); if (r && r.catch) r.catch(function () {}); } catch (e) {} }
