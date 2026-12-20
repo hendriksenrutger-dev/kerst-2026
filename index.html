@@ -92,7 +92,7 @@
 
   /* ---------- 2. Aftellen ---------- */
   #aftellen {
-    background: radial-gradient(circle at 50% 45%, var(--blauw) 0%, var(--blauw-diep) 75%);
+    background: radial-gradient(circle at 50% 45%, #1e4a32 0%, #0f2a1c 60%, #08180f 100%);
     color: var(--creme);
     display: flex;
     flex-direction: column;
@@ -102,7 +102,7 @@
     overflow: hidden;
     transition: opacity 0.6s ease, visibility 0.6s;
   }
-  .aftel-label {
+  .aftel-label-oud {
     font-size: 0.8rem;
     letter-spacing: 0.35em;
     text-transform: uppercase;
@@ -110,7 +110,7 @@
     padding-left: 0.35em;
   }
   .klok { position: relative; width: min(72vw, 20rem); aspect-ratio: 1; }
-  .klok svg { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
+  .klok svg { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); overflow: visible; }
   .klok circle { fill: none; stroke-width: 4; }
   .klok .baan { stroke: rgba(246, 240, 228, 0.12); }
   .klok .rest { stroke: var(--goud); stroke-linecap: round; transition: stroke 0.3s; }
@@ -131,6 +131,11 @@
   #aftellen.spannend .getal { color: #f3dca6; }
   #aftellen.spannend .getal.tik { animation: tikSpannend 0.5s ease-out; }
   @keyframes tikSpannend { from { transform: scale(1.6); opacity: 0.2; } to { transform: scale(1); opacity: 1; } }
+  .guirlande { position: absolute; left: 0; width: 100%; pointer-events: none; overflow: visible; }
+  .guirlande.boven { top: 0; }
+  .guirlande.onder { bottom: 0; }
+  .guirlande .lampje { animation: twinkel 1.8s ease-in-out infinite alternate; }
+  @keyframes twinkel { from { opacity: 0.35; } to { opacity: 1; } }
   .aftel-sub { font-family: var(--serif); font-style: italic; font-size: 1.2rem; color: rgba(246, 240, 228, 0.7); min-height: 1.5em; }
 
   /* ---------- 3. Knal + welkom ---------- */
@@ -446,7 +451,8 @@
 
 <!-- 2. Aftellen -->
 <section id="aftellen" class="scherm verborgen" aria-hidden="true">
-  <p class="aftel-label">Daar gaan we</p>
+  <svg class="guirlande boven" id="guirlande-boven" aria-hidden="true"></svg>
+  <svg class="guirlande onder" id="guirlande-onder" aria-hidden="true"></svg>
   <div class="klok">
     <svg viewBox="0 0 100 100" aria-hidden="true">
       <circle class="baan" cx="50" cy="50" r="46"/>
@@ -454,7 +460,6 @@
     </svg>
     <div class="getal" id="getal">10</div>
   </div>
-  <p class="aftel-sub" id="aftel-sub"></p>
 </section>
 
 <!-- 3. Welkom -->
@@ -863,7 +868,56 @@
   /* ===== Aftellen ===== */
   var ring = $('ring'), omtrek = 2 * Math.PI * 46;
   ring.style.strokeDasharray = omtrek;
-  var teksten = { 8: 'Nog even…', 5: 'Bijna!', 3: 'Klaar?' };
+
+  /* Guirlandes langs de randen: dennengroen in bogen, met lampjes en kerstballen */
+  function maakGuirlande(svg, zaad, onder) {
+    var ns = 'http://www.w3.org/2000/svg', B = window.innerWidth, H = onder ? 70 : 130;
+    var rnd = function () { zaad = (zaad * 16807) % 2147483647; return zaad / 2147483647; };
+    svg.setAttribute('viewBox', '0 0 ' + B + ' ' + H);
+    svg.setAttribute('height', H);
+    svg.innerHTML = '';
+    function el(n, a) { var e = document.createElementNS(ns, n); for (var k in a) e.setAttribute(k, a[k]); svg.appendChild(e); return e; }
+    var bogen = Math.max(3, Math.round(B / 140)), w = B / bogen, zak = 52, groen = ['#123d24', '#1b5232', '#24663e', '#2f7a4a', '#173f27'];
+    var punten = [];
+    for (var b = 0; b < bogen; b++) for (var t = 0; t < 1; t += 3 / w) {
+      punten.push([b * w + t * w, onder ? H - 12 - 22 * 4 * t * (1 - t) : 10 + zak * 4 * t * (1 - t)]);
+    }
+    punten.push([B, onder ? H - 12 : 10]);
+    // naalden: drie lagen, donker naar licht
+    for (var laag = 0; laag < 3; laag++) punten.forEach(function (p) {
+      for (var n = 0; n < 4; n++) {
+        var hoek = rnd() * Math.PI * 2, len = 7 + rnd() * 9 - laag * 2;
+        el('line', { x1: p[0], y1: p[1], x2: p[0] + Math.cos(hoek) * len, y2: p[1] + Math.sin(hoek) * len,
+          stroke: groen[Math.min(4, laag + Math.floor(rnd() * 3))], 'stroke-width': 1.6, 'stroke-linecap': 'round' });
+      }
+    });
+    // lampjes langs de bogen
+    var kleuren = ['#ffd27a', '#ff6b6b', '#fff3d6', '#ffd27a'];
+    for (var i = 6; i < punten.length; i += 9) {
+      var p = punten[i], c = kleuren[i % 4];
+      var l = el('circle', { cx: p[0] + (rnd() - 0.5) * 6, cy: p[1] + 4 + rnd() * 4, r: 2.6, fill: c, class: 'lampje' });
+      l.style.filter = 'drop-shadow(0 0 4px ' + c + ')';
+      l.style.animationDelay = (-rnd() * 2).toFixed(2) + 's';
+    }
+    // kerstballen aan de ophangpunten, met een strikje
+    for (var k = 0; k <= bogen; k++) {
+      if (onder) {
+        var xo = Math.min(B - 16, Math.max(16, k * w)), ro = 10 + rnd() * 3;
+        el('circle', { cx: xo, cy: H - 14, r: ro, fill: 'url(#' + ['balGoud', 'balRood'][k % 2] + ')' });
+        el('ellipse', { cx: xo - ro * 0.35, cy: H - 14 - ro * 0.4, rx: ro * 0.28, ry: ro * 0.17, fill: '#fff', opacity: 0.5 });
+        continue;
+      }
+      var x = Math.min(B - 14, Math.max(14, k * w)), r = 9 + rnd() * 3, kl = ['balRood', 'balGoud', 'balRood'][k % 3];
+      el('line', { x1: x, y1: 12, x2: x, y2: 30, stroke: '#b08d57', 'stroke-width': 1 });
+      el('circle', { cx: x, cy: 30 + r, r: r, fill: 'url(#' + kl + ')' });
+      el('ellipse', { cx: x - r * 0.35, cy: 30 + r * 0.6, rx: r * 0.28, ry: r * 0.17, fill: '#fff', opacity: 0.5 });
+      el('path', { d: 'M' + x + ' 12 l-9 -5 v10 z M' + x + ' 12 l9 -5 v10 z', fill: '#a3333d' });
+      el('circle', { cx: x, cy: 12, r: 2.6, fill: '#7d2129' });
+    }
+  }
+  function guirlandes() { maakGuirlande($('guirlande-boven'), 7); maakGuirlande($('guirlande-onder'), 99, true); }
+  guirlandes();
+  window.addEventListener('resize', guirlandes);
 
   function aftellen(klaar) {
     var start = performance.now(), vorige = null, getal = $('getal');
@@ -875,8 +929,6 @@
         getal.textContent = rest;
         getal.classList.remove('tik'); void getal.offsetWidth; getal.classList.add('tik');
         if (rest <= 5) $('aftellen').classList.add('spannend');
-        if (teksten[rest]) $('aftel-sub').textContent = teksten[rest];
-        tik(rest);
         if (rest <= 3) tril(40);
       }
       if (verstreken >= AFTEL_SECONDEN) return klaar();
