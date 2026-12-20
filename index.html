@@ -162,6 +162,10 @@
   .welkom-tekst { position: relative; }
   .welkom-tekst p { font-size: 0.85rem; letter-spacing: 0.4em; text-transform: uppercase; color: var(--goud-licht); padding-left: 0.4em; }
   .welkom-tekst h2 { font-size: clamp(3.4rem, 17vw, 6rem); margin-top: 0.5rem; }
+  .welkom-verder { margin-top: 2.6rem; display: flex; flex-direction: column; align-items: center; gap: 1.1rem;
+    opacity: 0; visibility: hidden; transition: opacity 1.2s ease, visibility 1.2s; }
+  .welkom-verder.zicht { opacity: 1; visibility: visible; }
+  .welkom-tekst .welkom-uitnodiging { font-family: var(--serif); font-style: italic; font-size: 1.5rem; letter-spacing: 0; text-transform: none; color: var(--creme); opacity: 0.85; padding: 0; }
   #welkom.aan .welkom-tekst { animation: welkom 1.4s cubic-bezier(.2,.9,.3,1.2) both; }
   @keyframes welkom { from { transform: scale(0.4); opacity: 0; } to { transform: none; opacity: 1; } }
 
@@ -473,8 +477,14 @@
 <section id="welkom" class="scherm verborgen" aria-hidden="true">
   <canvas id="confetti"></canvas>
   <div class="welkom-tekst">
-    <p>Welkom</p>
+    <p>Vrolijk kerstfeest</p>
     <h2>Sandra</h2>
+    <div class="welkom-verder" id="welkom-verder">
+      <p class="welkom-uitnodiging">Ontdek je kerstcadeautje</p>
+      <button type="button" class="raad-pijl" id="welkom-pijl" aria-label="Ontdek je kerstcadeautje">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+    </div>
   </div>
 </section>
 <div id="flits"></div>
@@ -989,6 +999,7 @@
     toonRaad(0);
     setTimeout(function () { $('raad-verder').focus({ preventScroll: true }); }, 900);
   }
+  $('welkom-pijl').addEventListener('click', naarRaad);
   $('raad-verder').addEventListener('click', function () {
     if (raadNu < RAAD.length - 1) toonRaad(raadNu + 1);
     else naarOnthulling();
@@ -1028,7 +1039,7 @@
       document.body.classList.add('schud');
       confetti();
       setTimeout(function () { document.body.classList.remove('schud'); }, 600);
-      setTimeout(naarRaad, 4200);
+      setTimeout(function () { $('welkom-verder').classList.add('zicht'); $('welkom-pijl').focus({ preventScroll: true }); }, 2600);
     });
   }
 
