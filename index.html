@@ -383,6 +383,8 @@
     border-radius: 14px; box-shadow: 0 8px 24px rgba(28, 43, 74, 0.12);
   }
   .galerij::-webkit-scrollbar { display: none; }
+  .galerij .foto video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; background: #000; }
+  .galerij .foto.film { cursor: default; }
   .galerij .foto { flex: none; width: 100%; aspect-ratio: 4 / 3; border-radius: 0; scroll-snap-align: start; cursor: zoom-in; }
   .stippen { display: flex; justify-content: center; gap: 0.4rem; margin-top: 0.75rem; }
   .stippen i { width: 6px; height: 6px; border-radius: 50%; background: rgba(28, 43, 74, 0.2); transition: background 0.3s, transform 0.3s; }
@@ -754,9 +756,11 @@
       kaart: 'https://www.google.com/maps/search/?api=1&query=Hotel+Villa+Favorita+San+Sebasti%C3%A1n',
       fotos: [
         ['fotos/hotel-buiten.jpg', 'Het hotel', '🏛️'],
-        ['fotos/hotel-kamer.jpg', 'De kamer', '🛏️'],
+        ['fotos/hotel-ingang.jpg', 'De ingang', '🚪'],
+        ['fotos/hotel-kamer.mp4', 'De kamer', '🛏️', false, 'fotos/hotel-kamer-poster.jpg'],
         ['fotos/hotel-uitzicht.jpg', 'Zicht op zee', '🌊'],
-        ['fotos/hotel-lounge.jpg', 'De lounge', '☕']
+        ['fotos/hotel-lounge.jpg', 'De lounge', '☕'],
+        ['fotos/hotel-bar.jpg', 'De bar', '🍸']
       ]
     },
     arzak: {
@@ -806,8 +810,9 @@
   // Alles meteen laden, zodat het ook zonder internet werkt zodra de pagina open is
   var voorraad = {};
   Object.keys(BLADEN).forEach(function (k) {
-    BLADEN[k].fotos.forEach(function (f) { var i = new Image(); i.src = f[0]; voorraad[f[0]] = i; });
+    BLADEN[k].fotos.forEach(function (f) { if (isVideo(f[0])) { new Image().src = f[4]; return; } var i = new Image(); i.src = f[0]; voorraad[f[0]] = i; });
   });
+  function isVideo(src) { return /\.mp4$/.test(src); }
   function ontbreekt(src) { var i = voorraad[src]; return i && i.complete && i.naturalWidth === 0; }
 
   /* ===== Sneeuw ===== */
@@ -1124,9 +1129,11 @@
     paginas[huidig].classList.remove('actief');
     paginas[huidig].setAttribute('aria-hidden', 'true');
     huidig = id;
+    document.querySelectorAll('.galerij video').forEach(function (v) { v.pause(); });
     st.querySelectorAll('.galerij[data-blad]').forEach(bouwGalerij);
     st.scrollTop = 0;
     st.classList.add('actief');
+    st.querySelectorAll('.galerij[data-klaar]').forEach(function (g) { speelZichtbaar(g, Math.round(g.scrollLeft / (g.clientWidth || 1))); });
     st.removeAttribute('aria-hidden');
     onthulling.dataset.stap = id;
     $('terug').hidden = id === 'start';
@@ -1149,6 +1156,16 @@
       var fig = document.createElement('figure');
       fig.className = 'foto';
       if (f[3]) { var cap = document.createElement('figcaption'); cap.textContent = f[1]; fig.appendChild(cap); }
+      if (isVideo(f[0])) {
+        var v = document.createElement('video');
+        v.src = f[0]; v.poster = f[4]; v.muted = true; v.loop = true; v.controls = true;
+        v.playsInline = true; v.setAttribute('playsinline', ''); v.preload = 'metadata';
+        v.setAttribute('aria-label', f[1]);
+        fig.classList.add('film'); fig.appendChild(v);
+        galerij.appendChild(fig);
+        var s0 = document.createElement('i'); if (i === 0) s0.className = 'actief'; stippen.appendChild(s0);
+        return;
+      }
       vulFoto(fig, f[0], f[1], f[2]);
       fig.addEventListener('click', function () {
         var img = fig.querySelector('img.geladen');
@@ -1161,8 +1178,21 @@
     galerij.addEventListener('scroll', function () {
       var k = Math.round(galerij.scrollLeft / galerij.clientWidth);
       Array.prototype.forEach.call(stippen.children, function (s, n) { s.classList.toggle('actief', n === k); });
+      speelZichtbaar(galerij, k);
     }, { passive: true });
+    speelZichtbaar(galerij, 0);
   }
+
+  // Filmpje speelt (zonder geluid) zolang het in beeld is
+  function speelZichtbaar(galerij, k) {
+    Array.prototype.forEach.call(galerij.children, function (fig, n) {
+      var v = fig.querySelector('video');
+      if (!v) return;
+      if (n === k && galerij.closest('.stap-pagina.actief')) { var r = v.play(); if (r && r.catch) r.catch(function () {}); }
+      else v.pause();
+    });
+  }
+  window.speelZichtbaar = speelZichtbaar;
 
   $('groot').addEventListener('click', function () { this.classList.remove('open'); });
   document.addEventListener('keydown', function (e) {
